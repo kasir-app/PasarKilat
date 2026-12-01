@@ -56,9 +56,13 @@
 
         <div class="flex items-center gap-1.5 shrink-0">
           <span id="gw-sync-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="gw-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span id="gw-sync-text">Aktif</span>
           </span>
+          <button type="button" id="gw-btn-force-sync" title="Sinkronkan Data Cloud" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 active:bg-slate-200 text-slate-700 border border-slate-200">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span>Sync</span>
+          </button>
           <span id="gw-tab-badge" class="hidden">Tab Aktif</span>
           <button type="button" id="gw-btn-logout" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-50 active:bg-rose-100 text-rose-700 border border-rose-200">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -70,7 +74,7 @@
       <!-- Info Sesi Pengguna Aktif -->
       <div id="gw-session-bar" class="hidden mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
         <span id="gw-session-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white truncate"></span>
-        <span class="text-[11px] font-semibold text-slate-500 shrink-0">Tampilan Mobile Nyaman</span>
+        <span id="gw-cloud-mode-label" class="text-[11px] font-semibold text-slate-500 shrink-0">Lokal + Cloud</span>
       </div>
     </header>
 
@@ -219,7 +223,6 @@
       <!-- PORTAL CUSTOMER (TAMPILAN HP RAMPING & FOKUS PER BAGIAN)              -->
       <!-- ===================================================================== -->
       <section id="gw-customer-portal" class="hidden space-y-4">
-        <!-- Kartu Saldo & Layanan Cepat -->
         <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-4 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -232,7 +235,6 @@
             </button>
           </div>
 
-          <!-- 2 Tombol Layanan Utama Besar & Mudah Ditekan -->
           <div class="grid grid-cols-2 gap-3">
             <button type="button" id="gw-cust-quick-ojek" class="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-left shadow-xs active:scale-[0.99] transition space-y-2">
               <span class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
@@ -258,7 +260,6 @@
 
         <!-- VIEW 1 CUSTOMER: BERANDA (OJEK + KULINER + FOTO TOKO CUSTOMER) -->
         <div id="gw-cust-view-home" class="space-y-4">
-          <!-- FORM PESAN OJEK -->
           <div id="gw-customer-ojek-panel" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-4 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-slate-900 inline-flex items-center gap-2">
@@ -273,7 +274,6 @@
               </button>
             </div>
 
-            <!-- Pemisah A & B -->
             <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
               <button type="button" id="gw-sep-btn-pickup" class="py-2.5 px-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-between gap-1 shadow-2xs">
                 <span class="inline-flex items-center gap-1.5 truncate">
@@ -370,7 +370,6 @@
               </div>
             </div>
 
-            <!-- Pembayaran & Catatan -->
             <div class="space-y-2.5">
               <div>
                 <label for="gw-payment-method" class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
@@ -385,11 +384,10 @@
               </div>
             </div>
 
-            <!-- Ringkasan Tarif Terkunci -->
             <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-emerald-950">Rincian Tarif Rute</span>
-                <span id="gw-fare-source-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-emerald-800 border border-emerald-200">Rute Jalan Terukur</span>
+                <span id="gw-fare-source-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-emerald-800 border border-emerald-200">OSRM Rute Jalan</span>
               </div>
 
               <div class="grid grid-cols-2 gap-2 text-xs">
@@ -511,7 +509,6 @@
       <!-- PORTAL DRIVER OJEK (TAMPILAN HP RAMPING & FOKUS PER BAGIAN)           -->
       <!-- ===================================================================== -->
       <section id="gw-driver-portal" class="hidden space-y-4">
-        <!-- Ringkasan Status & Dompet Driver -->
         <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -575,7 +572,6 @@
       <!-- PORTAL MERCHANT (TAMPILAN HP RAMPING & FOKUS PER BAGIAN)              -->
       <!-- ===================================================================== -->
       <section id="gw-merchant-portal" class="hidden space-y-4">
-        <!-- Ringkasan Saldo & Toko Aktif -->
         <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-4 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <span id="gw-merchant-active-store-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 truncate max-w-[230px]">
@@ -597,7 +593,6 @@
               <span>Toko &amp; Cabang Merchant</span>
             </h3>
 
-            <!-- Bar Sub-Tab Multi-Toko Merchant: Daftar Toko vs Input Toko Baru -->
             <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-amber-100/70 border border-amber-200">
               <button type="button" id="gw-mrc-store-tab-list" data-mrc-store-tab="list" class="gw-mrc-store-tab-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold shadow-2xs transition">
                 <span>Daftar Toko</span>
@@ -610,12 +605,10 @@
               </button>
             </div>
 
-            <!-- Sub-Panel 1: Daftar Toko Terdaftar -->
             <div id="gw-mrc-store-panel-list" class="space-y-2.5">
               <div id="gw-merchant-stores-list" class="space-y-2.5 text-xs"></div>
             </div>
 
-            <!-- Sub-Panel 2: Input Toko Baru -->
             <div id="gw-mrc-store-panel-input" class="hidden space-y-2.5">
               <form id="gw-merchant-store-form" class="p-3.5 rounded-2xl bg-amber-50/40 border border-amber-200 space-y-3">
                 <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-100">
@@ -659,7 +652,6 @@
             </div>
           </div>
 
-          <!-- Galeri Multi-Foto Toko Aktif -->
           <div id="gw-merchant-gallery-section" class="bg-white rounded-3xl border border-slate-200/90 shadow-xs p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
@@ -684,7 +676,6 @@
               <span>Menu Kuliner Toko</span>
             </h3>
 
-            <!-- Bar Sub-Tab Menu: Daftar Menu Toko Saya vs Tambah Menu Baru -->
             <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-amber-100/70 border border-amber-200">
               <button type="button" id="gw-mrc-menu-tab-list" data-mrc-menu-tab="list" class="gw-mrc-menu-tab-btn inline-flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold shadow-2xs transition">
                 <span>Daftar Menu</span>
@@ -697,7 +688,6 @@
               </button>
             </div>
 
-            <!-- Sub-Panel 1: Daftar Menu Toko Saya -->
             <div id="gw-mrc-menu-panel-list" class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">DAFTAR MENU TOKO SAYA</span>
@@ -708,7 +698,6 @@
               <div id="gw-merchant-own-menus" class="space-y-2.5 text-xs"></div>
             </div>
 
-            <!-- Sub-Panel 2: Tambah Menu Baru -->
             <div id="gw-mrc-menu-panel-add" class="hidden space-y-2.5">
               <form id="gw-merchant-menu-form" class="p-3.5 rounded-2xl bg-amber-50/40 border border-amber-200 space-y-3">
                 <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-100">
@@ -795,7 +784,6 @@
             </div>
           </div>
 
-          <!-- Navigasi Horizontal Mudah Digeser di Layar HP -->
           <div class="flex gap-1.5 overflow-x-auto gw-no-scrollbar pb-1">
             <button type="button" data-admin-tab="tarif" class="gw-admin-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
               <span>1. Tarif</span>
@@ -819,6 +807,10 @@
 
             <button type="button" data-admin-tab="orders" class="gw-admin-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
               <span>6. Laporan .xlsx</span>
+            </button>
+
+            <button type="button" data-admin-tab="cloud" class="gw-admin-tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+              <span>7. Koneksi Cloud</span>
             </button>
           </div>
 
@@ -950,6 +942,36 @@
             </div>
             <div id="gw-admin-orders-list" class="space-y-2 text-xs"></div>
           </div>
+
+          <!-- TAB 7: KONEKSI CLOUD FIREBASE LINTAS PERANGKAT -->
+          <div id="gw-admin-panel-cloud" class="hidden space-y-3">
+            <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2 text-xs">
+              <p class="font-extrabold text-indigo-950">Sinkronisasi Lintas HP, Laptop, Browser &amp; Play Store</p>
+              <p class="text-slate-700 leading-relaxed">
+                Tempel konfigurasi Firebase JSON proyek Anda di bawah jika men-deploy ke domain mandiri atau APK Play Store agar seluruh pendaftaran, pesanan, toko, dan menu tersinkronisasi real-time ke Master Admin.
+              </p>
+              <p id="gw-cloud-status-detail" class="font-bold text-emerald-800"></p>
+            </div>
+
+            <form id="gw-cloud-config-form" class="space-y-2.5 text-xs">
+              <div>
+                <label for="gw-cloud-project-id" class="block font-bold text-slate-700 mb-1">Workspace / Room ID Cloud</label>
+                <input id="gw-cloud-project-id" type="text" placeholder="gojek-warga-utama" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-semibold" />
+              </div>
+              <div>
+                <label for="gw-cloud-firebase-json" class="block font-bold text-slate-700 mb-1">Konfigurasi Firebase JSON (Opsional)</label>
+                <textarea id="gw-cloud-firebase-json" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-[11px]"></textarea>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="submit" class="flex-1 py-3 px-4 rounded-2xl bg-indigo-600 active:bg-indigo-700 text-white text-xs font-extrabold">
+                  Simpan &amp; Hubungkan Cloud
+                </button>
+                <button type="button" id="gw-cloud-reset-btn" class="py-3 px-3.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold">
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
     </main>
@@ -958,7 +980,6 @@
     <!-- NAVIGASI BAWAH MOBILE-FIRST (BOTTOM NAVIGATION BAR NYAMAN JEMPOL)     -->
     <!-- ===================================================================== -->
     <nav id="gw-bottom-nav" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-[480px] bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5 shadow-lg">
-      <!-- Bottom Nav Customer -->
       <div id="gw-bnav-customer" class="hidden grid grid-cols-3 gap-1">
         <button type="button" data-cust-bnav="home" class="gw-cust-bnav-btn py-2 px-2 rounded-2xl bg-emerald-50 text-emerald-700 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -974,7 +995,6 @@
         </button>
       </div>
 
-      <!-- Bottom Nav Driver -->
       <div id="gw-bnav-driver" class="hidden grid grid-cols-2 gap-1">
         <button type="button" data-drv-bnav="orders" class="gw-drv-bnav-btn py-2 px-2 rounded-2xl bg-teal-50 text-teal-700 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h4l2 5h-6l-2-5Z"/><path d="M9 17.5h6l-2-7H8l-2.5 4.5"/></svg>
@@ -986,7 +1006,6 @@
         </button>
       </div>
 
-      <!-- Bottom Nav Merchant -->
       <div id="gw-bnav-merchant" class="hidden grid grid-cols-2 gap-1">
         <button type="button" data-mrc-bnav="stores" class="gw-mrc-bnav-btn py-2 px-2 rounded-2xl bg-amber-50 text-amber-800 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -998,7 +1017,6 @@
         </button>
       </div>
 
-      <!-- Bottom Nav Admin -->
       <div id="gw-bnav-admin" class="hidden grid grid-cols-3 gap-1">
         <button type="button" data-adm-bnav="tarif" class="gw-adm-bnav-btn py-2 px-2 rounded-2xl bg-indigo-50 text-indigo-700 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -1356,16 +1374,21 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SATU BLOK SCRIPT MODULE TERPADU DENGAN TRY/CATCH & NULL-GUARD        -->
+  <!-- SATU BLOK SCRIPT MODULE TERPADU DENGAN TRY/CATCH, NULL-GUARD & CLOUD  -->
   <!-- ===================================================================== -->
   <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     try {
       // -------------------------------------------------------------------
-      // 1. KONFIGURASI, ISOLASI SESI PER TAB & SINKRONISASI MASTER ADMIN
+      // 1. KONFIGURASI, ISOLASI SESI PER TAB & SINKRONISASI CLOUD + LOKAL
       // -------------------------------------------------------------------
       const MASTER_ADMIN_PIN = "882026";
       const SUPER_MASTER_CODE = "769108";
       const STORAGE_KEY = "gw_super_app_state_v1";
+      const CLOUD_CONFIG_KEY = "gw_custom_firebase_config_v1";
       const BROADCAST_CHANNEL_NAME = "gw_super_app_sync_v1";
 
       const normalizePin = (val) => String(val ?? "").trim();
@@ -1543,24 +1566,30 @@
 
       let appState = createInitialState();
 
+      const mergeStateSafely = (parsed) => {
+        if (!parsed || typeof parsed !== "object") return;
+        const init = createInitialState();
+        const mergedUsers = Array.isArray(parsed.users) && parsed.users.length ? parsed.users.slice() : init.users.slice();
+        if (!mergedUsers.some((u) => u && u.id === "u-adm-1")) {
+          mergedUsers.unshift(init.users[0]);
+        }
+        appState = {
+          routeSettings: { ...init.routeSettings, ...(parsed.routeSettings || {}) },
+          users: mergedUsers,
+          stores: Array.isArray(parsed.stores) && parsed.stores.length ? parsed.stores : init.stores,
+          menus: Array.isArray(parsed.menus) && parsed.menus.length ? parsed.menus : init.menus,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+          topups: Array.isArray(parsed.topups) ? parsed.topups : [],
+          deposits: Array.isArray(parsed.deposits) ? parsed.deposits : [],
+          lastAdminSync: parsed.lastAdminSync || null
+        };
+      };
+
       const loadAppState = () => {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === "object") {
-              const init = createInitialState();
-              appState = {
-                routeSettings: { ...init.routeSettings, ...(parsed.routeSettings || {}) },
-                users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : init.users,
-                stores: Array.isArray(parsed.stores) && parsed.stores.length ? parsed.stores : init.stores,
-                menus: Array.isArray(parsed.menus) && parsed.menus.length ? parsed.menus : init.menus,
-                orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-                topups: Array.isArray(parsed.topups) ? parsed.topups : [],
-                deposits: Array.isArray(parsed.deposits) ? parsed.deposits : [],
-                lastAdminSync: parsed.lastAdminSync || null
-              };
-            }
+            mergeStateSafely(JSON.parse(raw));
           }
         } catch (_e) {
           appState = createInitialState();
@@ -1591,6 +1620,162 @@
         } catch (_e) {}
       };
 
+      // -------------------------------------------------------------------
+      // 1B. FIREBASE FIRESTORE REAL-TIME SYNC & CUSTOM CONFIG
+      // -------------------------------------------------------------------
+      let cloudDb = null;
+      let cloudUser = null;
+      let cloudUnsubscribe = null;
+      let cloudConnected = false;
+      let activeWorkspaceId = "gojek-warga-utama";
+      let suppressNextCloudEcho = false;
+
+      const loadCustomCloudConfig = () => {
+        try {
+          const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+          if (!raw) return { roomId: "gojek-warga-utama", firebaseConfig: null };
+          const parsed = JSON.parse(raw);
+          return {
+            roomId: String(parsed?.roomId || "gojek-warga-utama").replace(/[^a-zA-Z0-9_-]/g, "") || "gojek-warga-utama",
+            firebaseConfig: parsed?.firebaseConfig && typeof parsed.firebaseConfig === "object" ? parsed.firebaseConfig : null
+          };
+        } catch (_e) {
+          return { roomId: "gojek-warga-utama", firebaseConfig: null };
+        }
+      };
+
+      const resolveFirebaseConfig = () => {
+        const customCfg = loadCustomCloudConfig();
+        if (customCfg.firebaseConfig && customCfg.firebaseConfig.apiKey && customCfg.firebaseConfig.projectId) {
+          return customCfg.firebaseConfig;
+        }
+        try {
+          if (typeof __firebase_config !== "undefined" && __firebase_config) {
+            const envCfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+            if (envCfg && envCfg.apiKey && envCfg.projectId) return envCfg;
+          }
+        } catch (_e) {}
+        return null;
+      };
+
+      const getCloudDocRef = () => {
+        if (!cloudDb) return null;
+        const appId = typeof __app_id !== "undefined" && __app_id ? String(__app_id) : "gojek-warga-app";
+        return doc(cloudDb, "artifacts", appId, "public", "data", `gw_state_${activeWorkspaceId}`);
+      };
+
+      const pushStateToCloud = async () => {
+        const ref = getCloudDocRef();
+        if (!ref || !cloudUser) return;
+        try {
+          suppressNextCloudEcho = true;
+          await setDoc(
+            ref,
+            {
+              payload: JSON.stringify(appState),
+              updatedAt: Date.now(),
+              senderTab: tabId
+            },
+            { merge: true }
+          );
+          setTimeout(() => {
+            suppressNextCloudEcho = false;
+          }, 600);
+        } catch (_e) {
+          suppressNextCloudEcho = false;
+        }
+      };
+
+      const initFirebaseSync = async () => {
+        try {
+          if (cloudUnsubscribe) {
+            try {
+              cloudUnsubscribe();
+            } catch (_uErr) {}
+            cloudUnsubscribe = null;
+          }
+          cloudConnected = false;
+          const customCfg = loadCustomCloudConfig();
+          activeWorkspaceId = customCfg.roomId || "gojek-warga-utama";
+
+          const fbConfig = resolveFirebaseConfig();
+          if (!fbConfig) {
+            updateCloudStatusUI(false, "Lokal + Auto-Sync");
+            return;
+          }
+
+          const appInstance = getApps().length ? getApps()[0] : initializeApp(fbConfig, "gw-cloud-app");
+          const authInstance = getAuth(appInstance);
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(authInstance, __initial_auth_token);
+          } else {
+            await signInAnonymously(authInstance);
+          }
+          cloudUser = authInstance.currentUser || { uid: "anon-" + tabId };
+          cloudDb = getFirestore(appInstance);
+
+          const ref = getCloudDocRef();
+          if (!ref) return;
+
+          cloudUnsubscribe = onSnapshot(
+            ref,
+            async (snap) => {
+              try {
+                cloudConnected = true;
+                updateCloudStatusUI(true, "Cloud Online");
+                if (!snap.exists()) {
+                  await pushStateToCloud();
+                  return;
+                }
+                const data = snap.data();
+                if (!data || !data.payload) return;
+                if (suppressNextCloudEcho && data.senderTab === tabId) return;
+
+                const remoteParsed = JSON.parse(data.payload);
+                const localSyncMs = Date.parse(appState.lastAdminSync?.at || "") || 0;
+                const remoteSyncMs = Date.parse(remoteParsed?.lastAdminSync?.at || "") || Number(data.updatedAt) || 0;
+
+                if (remoteSyncMs >= localSyncMs || data.senderTab !== tabId) {
+                  mergeStateSafely(remoteParsed);
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                  await applyMasterAdminChangesToAllMenus("Cloud Sync");
+                }
+              } catch (_sErr) {}
+            },
+            () => {
+              cloudConnected = false;
+              updateCloudStatusUI(false, "Lokal + Auto-Sync");
+            }
+          );
+        } catch (_e) {
+          cloudConnected = false;
+          updateCloudStatusUI(false, "Lokal + Auto-Sync");
+        }
+      };
+
+      const updateCloudStatusUI = (isOnline, labelText = "") => {
+        try {
+          const dot = document.getElementById("gw-sync-dot");
+          const txt = document.getElementById("gw-sync-text");
+          const modeLbl = document.getElementById("gw-cloud-mode-label");
+          const detailEl = document.getElementById("gw-cloud-status-detail");
+          if (dot) {
+            dot.className = isOnline ? "w-2 h-2 rounded-full bg-emerald-500" : "w-2 h-2 rounded-full bg-amber-500";
+          }
+          if (txt && labelText) {
+            txt.textContent = labelText;
+          }
+          if (modeLbl) {
+            modeLbl.textContent = isOnline ? `Cloud Real-Time (${activeWorkspaceId})` : `Lokal + Auto-Sync (${activeWorkspaceId})`;
+          }
+          if (detailEl) {
+            detailEl.textContent = isOnline
+              ? `Status: Terhubung ke Cloud Firestore (Workspace: ${activeWorkspaceId}). Sinkron lintas HP, laptop, browser & Play Store aktif.`
+              : `Status: Mode Penyimpanan Lokal + Broadcast Tab Aktif (Workspace: ${activeWorkspaceId}). Isi Firebase JSON di bawah untuk mengaktifkan Cloud eksternal.`;
+          }
+        } catch (_e) {}
+      };
+
       const broadcastAdminStateSync = (sourceLabel = "Master Admin", notifyPeers = true) => {
         try {
           appState.lastAdminSync = {
@@ -1606,6 +1791,9 @@
               sourceLabel: appState.lastAdminSync.source,
               at: appState.lastAdminSync.at
             });
+          }
+          if (notifyPeers && cloudConnected) {
+            pushStateToCloud();
           }
           try {
             window.dispatchEvent(
@@ -1905,12 +2093,12 @@
         const svcFee = routeDraft.distanceKm > 0 ? routeDraft.serviceFee : 0;
         const grandTotal = itemPrice + deliveryFare + svcFee;
 
-        if (fDist) fDist.textContent = isRouteCalculating ? "Menghitung..." : (routeDraft.distanceKm > 0 ? `${routeDraft.distanceKm} km` : "-");
-        if (fDur) fDur.textContent = isRouteCalculating ? "Menghitung..." : (routeDraft.durationMin > 0 ? `${routeDraft.durationMin} menit` : "-");
+        if (fDist) fDist.textContent = isRouteCalculating ? "Menghitung..." : routeDraft.distanceKm > 0 ? `${routeDraft.distanceKm} km` : "-";
+        if (fDur) fDur.textContent = isRouteCalculating ? "Menghitung..." : routeDraft.durationMin > 0 ? `${routeDraft.durationMin} menit` : "-";
         if (fDeliv) fDeliv.textContent = formatRp(deliveryFare);
         if (fSvc) fSvc.textContent = formatRp(svcFee);
         if (fTot) fTot.textContent = formatRp(grandTotal);
-        if (fBadge) fBadge.textContent = isRouteCalculating ? "Menghitung..." : (routeDraft.distanceKm > 0 ? (routeDraft.routeSource || "Rute Jalan OSRM") : "Menunggu Tujuan");
+        if (fBadge) fBadge.textContent = isRouteCalculating ? "Menghitung..." : routeDraft.distanceKm > 0 ? routeDraft.routeSource || "Rute Jalan OSRM" : "Menunggu Tujuan";
         if (fSum) {
           fSum.textContent = selectedFoodMenuItem
             ? `Menu: ${selectedFoodMenuItem.name} (${formatRp(itemPrice)}) + Ongkos Antar (${formatRp(deliveryFare)}) + Layanan (${formatRp(svcFee)})`
@@ -2819,7 +3007,7 @@
 
       const switchAdminTab = (tabName) => {
         activeAdminTab = tabName || "tarif";
-        const tabs = ["tarif", "topup", "setoran", "batch", "users", "orders"];
+        const tabs = ["tarif", "topup", "setoran", "batch", "users", "orders", "cloud"];
         for (const t of tabs) {
           const panel = document.getElementById(`gw-admin-panel-${t}`);
           if (panel) panel.classList.toggle("hidden", t !== activeAdminTab);
@@ -2833,7 +3021,7 @@
         document.querySelectorAll(".gw-adm-bnav-btn").forEach((btn) => {
           const target = btn.getAttribute("data-adm-bnav");
           const isAct =
-            (target === "tarif" && ["tarif", "topup", "setoran", "batch"].includes(activeAdminTab)) ||
+            (target === "tarif" && ["tarif", "topup", "setoran", "batch", "cloud"].includes(activeAdminTab)) ||
             target === activeAdminTab;
           btn.className = isAct
             ? "gw-adm-bnav-btn py-2 px-2 rounded-2xl bg-indigo-50 text-indigo-700 flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold"
@@ -3311,7 +3499,7 @@
             `
                 )
                 .join("")
-            : `<p class="col-span-full text-[11px] text-slate-400 py-2">Belum ada gambar di galeri toko ini. Klik "Upload Banyak Gambar" untuk menambah lebih dari 1 foto.</p>`;
+            : `<p class="col-span-full text-[11px] text-slate-400 py-2">Belum ada gambar di galeri toko ini. Klik "+ Foto" untuk menambah lebih dari 1 foto.</p>`;
 
           galleryGrid.querySelectorAll("[data-del-gallery-idx]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -3411,6 +3599,11 @@
         const zgEl = document.getElementById("gw-set-zero-guard");
         if (zgEl) zgEl.checked = rs.zeroBalanceGuard !== false;
 
+        const customCfg = loadCustomCloudConfig();
+        setInput("gw-cloud-project-id", customCfg.roomId || "gojek-warga-utama");
+        setInput("gw-cloud-firebase-json", customCfg.firebaseConfig ? JSON.stringify(customCfg.firebaseConfig, null, 2) : "");
+        updateCloudStatusUI(cloudConnected);
+
         switchAdminTab(activeAdminTab);
 
         const sumCards = document.getElementById("gw-admin-summary-cards");
@@ -3479,14 +3672,14 @@
                 </div>
                 ${
                   d.status === "Menunggu"
-                    ? `<button type="button" data-dep-ok="${d.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Verifikasi Setor</button>`
+                    ? `<button type="button" data-dep-ok="${d.id}" class="px-3 py-1 rounded-lg bg-amber-600 text-white font-bold">Verifikasi Setor</button>`
                     : ""
                 }
               </div>
             `
                 )
                 .join("")
-            : `<p class="text-slate-400">Belum ada setoran tunai driver.</p>`;
+            : `<p class="text-slate-400">Belum ada setoran tunai.</p>`;
 
           depList.querySelectorAll("[data-dep-ok]").forEach((btn) => {
             btn.addEventListener("click", async () => {
@@ -3495,8 +3688,10 @@
               if (!dep || dep.status !== "Menunggu") return;
               dep.status = "Terverifikasi";
               const drv = appState.users.find((u) => u.id === dep.driverId);
-              if (drv) drv.cashSavings = (Number(drv.cashSavings) || 0) + (Number(dep.amount) || 0);
-              saveAppState(true, "Setoran Driver");
+              if (drv) {
+                drv.cashSavings = (Number(drv.cashSavings) || 0) + (Number(dep.amount) || 0);
+              }
+              saveAppState(true, "Verifikasi Setoran Driver");
               await applyMasterAdminChangesToAllMenus("Perubahan Master Admin Terintegrasi ke Semua Menu");
             });
           });
@@ -3504,64 +3699,57 @@
 
         const batchList = document.getElementById("gw-admin-batch-list");
         if (batchList) {
-          batchList.innerHTML = appState.orders.length
-            ? appState.orders
-                .slice()
-                .reverse()
+          const doneOrders = appState.orders.filter((o) => o.status === "Selesai");
+          batchList.innerHTML = doneOrders.length
+            ? doneOrders
                 .map(
                   (o) => `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                <span>${o.id} • ${o.customerName} • ${formatRp(o.totalFare)}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${o.payoutStatus === "SOLVED" ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}">${o.payoutStatus || "PENDING"}</span>
+                <span>${o.id} • Hak Driver: <strong>${formatRp(o.driverNet)}</strong></span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${o.payoutStatus === "SOLVED" ? "bg-emerald-600 text-white" : "bg-amber-100 text-amber-900"}">${o.payoutStatus || "PENDING"}</span>
               </div>
             `
                 )
                 .join("")
-            : `<p class="text-slate-400">Belum ada data transaksi untuk batch pencairan.</p>`;
+            : `<p class="text-slate-400">Belum ada order berstatus Selesai.</p>`;
         }
 
         const tbody = document.getElementById("gw-admin-users-tbody");
         if (tbody) {
-          const pageSize = Math.max(5, Number(document.getElementById("gw-admin-page-size")?.value) || 10);
-          const q = adminSearch.trim().toLowerCase();
-          const filtered = appState.users.filter(
-            (u) =>
-              !q ||
-              u.name.toLowerCase().includes(q) ||
-              u.role.toLowerCase().includes(q) ||
-              String(u.phone || "").toLowerCase().includes(q)
-          );
-
+          const pageSize = Math.max(1, Number(document.getElementById("gw-admin-page-size")?.value || 10));
+          const filtered = appState.users.filter((u) => {
+            if (!adminSearch) return true;
+            const q = adminSearch.toLowerCase();
+            return u.name.toLowerCase().includes(q) || u.role.toLowerCase().includes(q) || String(u.phone || "").toLowerCase().includes(q);
+          });
           const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
           if (adminPage > totalPages) adminPage = totalPages;
           const start = (adminPage - 1) * pageSize;
-          const sliceUsers = filtered.slice(start, start + pageSize);
+          const rows = filtered.slice(start, start + pageSize);
 
-          const toggleAllBtn = document.getElementById("gw-btn-toggle-all-pins");
-          if (toggleAllBtn) toggleAllBtn.textContent = showAllPins ? "Sembunyikan Semua PIN" : "Lihat Semua PIN";
-
-          tbody.innerHTML = sliceUsers
+          tbody.innerHTML = rows
             .map((u) => {
               const isRevealed = showAllPins || revealedPinIds.has(u.id);
-              const pinDisplay = isRevealed ? normalizePin(u.pin) : "••••••";
-              const isAdmin = u.role === "admin";
+              const pinText = isRevealed ? u.pin : "••••••";
+              const isAdminUser = u.role === "admin";
               return `
               <tr>
                 <td class="py-2.5 px-3 font-extrabold text-slate-900">${u.name}</td>
-                <td class="py-2.5 px-3 uppercase font-bold text-indigo-700">${u.role}</td>
-                <td class="py-2.5 px-3">${u.phone || "-"}</td>
-                <td class="py-2.5 px-3 font-mono font-extrabold text-slate-800">${pinDisplay}</td>
-                <td class="py-2.5 px-3 font-bold text-emerald-700">${formatRp(u.wallet)}</td>
-                <td class="py-2.5 px-3">${u.active !== false ? "Aktif" : "Nonaktif"}</td>
+                <td class="py-2.5 px-3 font-bold text-slate-700">${u.role}</td>
+                <td class="py-2.5 px-3 text-slate-600">${u.phone || "-"}</td>
+                <td class="py-2.5 px-3 font-mono font-extrabold text-indigo-800">${pinText}</td>
+                <td class="py-2.5 px-3 font-bold text-slate-900">${formatRp(u.wallet)}</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${u.active !== false ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"}">${u.active !== false ? "Aktif" : "Nonaktif"}</span></td>
                 <td class="py-2.5 px-3">
-                  <div class="flex flex-wrap gap-1">
-                    <button type="button" data-u-eye="${u.id}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">${isRevealed ? "Sembunyi" : "Lihat"}</button>
-                    <button type="button" data-u-copy="${u.id}" class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 font-bold">Salin PIN</button>
-                    <button type="button" data-u-editpin="${u.id}" class="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold">Edit PIN</button>
-                    <button type="button" data-u-resetpin="${u.id}" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Reset PIN</button>
-                    <button type="button" data-u-role="${u.id}" class="px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold">${isAdmin ? "Cabut Admin" : "Jadikan Admin"}</button>
-                    <button type="button" data-u-toggle="${u.id}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold">${u.active !== false ? "Nonaktifkan" : "Aktifkan"}</button>
-                    ${u.id !== "u-adm-1" ? `<button type="button" data-u-del="${u.id}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Hapus</button>` : ""}
+                  <div class="flex flex-wrap items-center gap-1">
+                    <button type="button" data-pin-toggle="${u.id}" class="px-2 py-1 rounded bg-slate-100 text-slate-800 font-bold">${isRevealed ? "Sembunyi" : "Lihat PIN"}</button>
+                    ${
+                      !isAdminUser
+                        ? `<button type="button" data-pin-auto="${u.id}" class="px-2 py-1 rounded bg-indigo-50 text-indigo-800 font-bold">Auto PIN</button>
+                           <button type="button" data-pin-manual="${u.id}" class="px-2 py-1 rounded bg-amber-50 text-amber-900 font-bold">Edit PIN</button>
+                           <button type="button" data-user-toggle="${u.id}" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">${u.active !== false ? "Nonaktifkan" : "Aktifkan"}</button>`
+                        : `<span class="text-[10px] font-bold text-slate-400">Terkunci</span>`
+                    }
                   </div>
                 </td>
               </tr>
@@ -3570,94 +3758,64 @@
             .join("");
 
           const pageInfo = document.getElementById("gw-admin-page-info");
-          if (pageInfo) pageInfo.textContent = `Halaman ${adminPage} dari ${totalPages} (${filtered.length} pengguna)`;
+          if (pageInfo) pageInfo.textContent = `Halaman ${adminPage} dari ${totalPages} (${filtered.length} akun)`;
 
-          tbody.querySelectorAll("[data-u-eye]").forEach((btn) => {
+          tbody.querySelectorAll("[data-pin-toggle]").forEach((btn) => {
             btn.addEventListener("click", () => {
-              const uid = btn.getAttribute("data-u-eye");
+              const uid = btn.getAttribute("data-pin-toggle");
               if (revealedPinIds.has(uid)) revealedPinIds.delete(uid);
               else revealedPinIds.add(uid);
               renderAdminPortal();
             });
           });
 
-          tbody.querySelectorAll("[data-u-copy]").forEach((btn) => {
+          tbody.querySelectorAll("[data-pin-auto]").forEach((btn) => {
             btn.addEventListener("click", () => {
-              const uid = btn.getAttribute("data-u-copy");
-              const u = appState.users.find((x) => x.id === uid);
-              if (!u) return;
-              try {
-                const ta = document.createElement("textarea");
-                ta.value = normalizePin(u.pin);
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand("copy");
-                document.body.removeChild(ta);
-                showToast(`PIN ${u.name} disalin.`);
-              } catch (_e) {}
-            });
-          });
-
-          tbody.querySelectorAll("[data-u-editpin]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              pendingTargetUserId = btn.getAttribute("data-u-editpin");
-              superModalMode = "edit_pin";
+              pendingTargetUserId = btn.getAttribute("data-pin-auto");
+              superModalMode = "auto-pin";
               const titleEl = document.getElementById("gw-super-auth-title");
-              if (titleEl) titleEl.textContent = "Edit PIN Manual (Perlu Kode 769108)";
-              document.getElementById("gw-manual-pin-wrap")?.classList.remove("hidden");
+              const manWrap = document.getElementById("gw-manual-pin-wrap");
               const codeInp = document.getElementById("gw-super-code-input");
-              const pinInp = document.getElementById("gw-manual-pin-input");
+              const errEl = document.getElementById("gw-super-auth-error");
+              if (titleEl) titleEl.textContent = "Otorisasi Auto PIN Acak 6 Digit";
+              if (manWrap) manWrap.classList.add("hidden");
               if (codeInp) codeInp.value = "";
-              if (pinInp) pinInp.value = "";
-              document.getElementById("gw-super-auth-error")?.classList.add("hidden");
+              if (errEl) errEl.classList.add("hidden");
               document.getElementById("gw-super-auth-modal")?.classList.remove("hidden");
             });
           });
 
-          tbody.querySelectorAll("[data-u-resetpin]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const uid = btn.getAttribute("data-u-resetpin");
-              const u = appState.users.find((x) => x.id === uid);
-              if (!u) return;
-              u.pin = generateRandom6DigitPin();
-              revealedPinIds.add(u.id);
-              saveAppState(true, "Reset PIN Pengguna");
-              await applyMasterAdminChangesToAllMenus(`PIN baru ${u.name}: ${u.pin} • Terintegrasi ke Semua Menu`);
+          tbody.querySelectorAll("[data-pin-manual]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              pendingTargetUserId = btn.getAttribute("data-pin-manual");
+              superModalMode = "manual-pin";
+              const titleEl = document.getElementById("gw-super-auth-title");
+              const manWrap = document.getElementById("gw-manual-pin-wrap");
+              const codeInp = document.getElementById("gw-super-code-input");
+              const manInp = document.getElementById("gw-manual-pin-input");
+              const errEl = document.getElementById("gw-super-auth-error");
+              if (titleEl) titleEl.textContent = "Otorisasi Edit PIN Manual";
+              if (manWrap) manWrap.classList.remove("hidden");
+              if (codeInp) codeInp.value = "";
+              if (manInp) manInp.value = "";
+              if (errEl) errEl.classList.add("hidden");
+              document.getElementById("gw-super-auth-modal")?.classList.remove("hidden");
             });
           });
 
-          tbody.querySelectorAll("[data-u-role]").forEach((btn) => {
+          tbody.querySelectorAll("[data-user-toggle]").forEach((btn) => {
             btn.addEventListener("click", () => {
-              pendingTargetUserId = btn.getAttribute("data-u-role");
+              pendingTargetUserId = btn.getAttribute("data-user-toggle");
               superModalMode = "role";
               const titleEl = document.getElementById("gw-super-auth-title");
-              if (titleEl) titleEl.textContent = "Otorisasi Ubah Peran Admin (Kode 769108)";
-              document.getElementById("gw-manual-pin-wrap")?.classList.add("hidden");
+              const manWrap = document.getElementById("gw-manual-pin-wrap");
               const codeInp = document.getElementById("gw-super-code-input");
+              const errEl = document.getElementById("gw-super-auth-error");
+              if (titleEl) titleEl.textContent = "Otorisasi Status Akun Pengguna";
+              if (manWrap) manWrap.classList.add("hidden");
               if (codeInp) codeInp.value = "";
-              document.getElementById("gw-super-auth-error")?.classList.add("hidden");
+              if (errEl) errEl.classList.add("hidden");
               document.getElementById("gw-super-auth-modal")?.classList.remove("hidden");
-            });
-          });
-
-          tbody.querySelectorAll("[data-u-toggle]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const uid = btn.getAttribute("data-u-toggle");
-              const u = appState.users.find((x) => x.id === uid);
-              if (!u) return;
-              u.active = u.active === false ? true : false;
-              saveAppState(true, "Status Akun Pengguna");
-              await applyMasterAdminChangesToAllMenus("Perubahan Master Admin Terintegrasi ke Semua Menu");
-            });
-          });
-
-          tbody.querySelectorAll("[data-u-del]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const uid = btn.getAttribute("data-u-del");
-              appState.users = appState.users.filter((x) => x.id !== uid);
-              appState.menus = appState.menus.filter((m) => m.merchantId !== uid);
-              saveAppState(true, "Hapus Pengguna");
-              await applyMasterAdminChangesToAllMenus("Perubahan Master Admin Terintegrasi ke Semua Menu");
             });
           });
         }
@@ -3670,161 +3828,278 @@
                 .reverse()
                 .map(
                   (o) => `
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-extrabold text-slate-900">${o.id} • ${o.date} • ${o.customerName}</p>
-                  <p class="text-[11px] text-slate-600">${o.pickupAddress} -> ${o.dropoffAddress}</p>
+                  <p class="font-extrabold text-slate-900">${o.id} • ${o.customerName} • ${formatRp(o.totalFare)}</p>
+                  <p class="text-[10px] text-slate-600">${o.pickupAddress} -> ${o.dropoffAddress} • ${o.status}</p>
                 </div>
-                <span class="font-extrabold text-emerald-800">${formatRp(o.totalFare)} (${o.status})</span>
+                <span class="text-[10px] font-bold text-slate-500">${String(o.createdAt || "").slice(0, 10)}</span>
               </div>
             `
                 )
                 .join("")
-            : `<p class="text-slate-400">Belum ada riwayat pesanan.</p>`;
+            : `<p class="text-slate-400">Belum ada data pesanan.</p>`;
         }
       };
 
-      const renderAllViews = (syncNoticeText = "") => {
-        const sess = getTabSession();
-        const user = sess?.userId ? appState.users.find((u) => u.id === sess.userId) || null : null;
-
-        if (sess?.userId && (!user || user.active === false)) {
-          setTabSession(null);
-          showToast("Sesi akun dihentikan oleh Master Admin.");
-        }
-
-        const activeUser = getSessionUser();
+      const renderAllViews = () => {
+        const user = getSessionUser();
         const authSec = document.getElementById("gw-auth-section");
         const custSec = document.getElementById("gw-customer-portal");
         const drvSec = document.getElementById("gw-driver-portal");
         const mrcSec = document.getElementById("gw-merchant-portal");
         const admSec = document.getElementById("gw-admin-portal");
-        const sessBar = document.getElementById("gw-session-bar");
-        const sessBadge = document.getElementById("gw-session-badge");
         const logoutBtn = document.getElementById("gw-btn-logout");
-        const tabBadge = document.getElementById("gw-tab-badge");
-        const syncTextEl = document.getElementById("gw-sync-text");
+        const sessionBar = document.getElementById("gw-session-bar");
+        const sessionBadge = document.getElementById("gw-session-badge");
         const bottomNav = document.getElementById("gw-bottom-nav");
+        const bnavCust = document.getElementById("gw-bnav-customer");
+        const bnavDrv = document.getElementById("gw-bnav-driver");
+        const bnavMrc = document.getElementById("gw-bnav-merchant");
+        const bnavAdm = document.getElementById("gw-bnav-admin");
 
-        if (tabBadge) tabBadge.textContent = tabId;
-        if (syncTextEl) syncTextEl.textContent = syncNoticeText || "Aktif";
-
-        if (!activeUser) {
-          authSec?.classList.remove("hidden");
-          custSec?.classList.add("hidden");
-          drvSec?.classList.add("hidden");
-          mrcSec?.classList.add("hidden");
-          admSec?.classList.add("hidden");
-          sessBar?.classList.add("hidden");
-          sessBadge?.classList.add("hidden");
-          logoutBtn?.classList.add("hidden");
-          bottomNav?.classList.add("hidden");
+        if (!user) {
+          if (authSec) authSec.classList.remove("hidden");
+          if (custSec) custSec.classList.add("hidden");
+          if (drvSec) drvSec.classList.add("hidden");
+          if (mrcSec) mrcSec.classList.add("hidden");
+          if (admSec) admSec.classList.add("hidden");
+          if (logoutBtn) logoutBtn.classList.add("hidden");
+          if (sessionBar) sessionBar.classList.add("hidden");
+          if (bottomNav) bottomNav.classList.add("hidden");
           updateLoginRoleUI();
           return;
         }
 
-        authSec?.classList.add("hidden");
-        logoutBtn?.classList.remove("hidden");
-        sessBar?.classList.remove("hidden");
-        if (sessBadge) {
-          sessBadge.classList.remove("hidden");
-          sessBadge.textContent = `${String(activeUser.role || "").toUpperCase()} • ${activeUser.name}`;
-        }
+        if (authSec) authSec.classList.add("hidden");
+        if (logoutBtn) logoutBtn.classList.remove("hidden");
+        if (sessionBar) sessionBar.classList.remove("hidden");
+        if (sessionBadge) sessionBadge.textContent = `${user.name} (${String(user.role).toUpperCase()})`;
+        if (bottomNav) bottomNav.classList.remove("hidden");
 
-        bottomNav?.classList.remove("hidden");
-        document.getElementById("gw-bnav-customer")?.classList.toggle("hidden", activeUser.role !== "customer");
-        document.getElementById("gw-bnav-driver")?.classList.toggle("hidden", activeUser.role !== "driver");
-        document.getElementById("gw-bnav-merchant")?.classList.toggle("hidden", activeUser.role !== "merchant");
-        document.getElementById("gw-bnav-admin")?.classList.toggle("hidden", activeUser.role !== "admin");
+        if (custSec) custSec.classList.toggle("hidden", user.role !== "customer");
+        if (drvSec) drvSec.classList.toggle("hidden", user.role !== "driver");
+        if (mrcSec) mrcSec.classList.toggle("hidden", user.role !== "merchant");
+        if (admSec) admSec.classList.toggle("hidden", user.role !== "admin");
 
-        custSec?.classList.toggle("hidden", activeUser.role !== "customer");
-        drvSec?.classList.toggle("hidden", activeUser.role !== "driver");
-        mrcSec?.classList.toggle("hidden", activeUser.role !== "merchant");
-        admSec?.classList.toggle("hidden", activeUser.role !== "admin");
+        if (bnavCust) bnavCust.classList.toggle("hidden", user.role !== "customer");
+        if (bnavDrv) bnavDrv.classList.toggle("hidden", user.role !== "driver");
+        if (bnavMrc) bnavMrc.classList.toggle("hidden", user.role !== "merchant");
+        if (bnavAdm) bnavAdm.classList.toggle("hidden", user.role !== "admin");
 
-        if (activeUser.role === "customer") {
+        if (user.role === "customer") {
           switchCustomerMobileSection(activeCustomerMobileSection);
-          renderCustomerPortal(activeUser);
-        }
-        if (activeUser.role === "driver") {
-          switchDriverMobileSection(activeDriverMobileSection);
-          renderDriverPortal(activeUser);
-        }
-        if (activeUser.role === "merchant") {
-          switchMerchantMobileSection(activeMerchantMobileSection);
-          renderMerchantPortal(activeUser);
-        }
-        if (activeUser.role === "admin") renderAdminPortal();
-
-        renderFoodMerchantList();
-        if (routeDraft.pickup && routeDraft.dropoff && routeDraft.distanceKm > 0) {
-          const fare = computeOjekFare(routeDraft.distanceKm);
-          routeDraft.baseFare = fare.baseFare;
-          routeDraft.serviceFee = fare.serviceFee;
-          routeDraft.driverNet = fare.driverNet;
-          routeDraft.totalFare = fare.totalFare;
+          renderCustomerPortal(user);
+          renderAddressCardSummary("pickup");
+          renderAddressCardSummary("dropoff");
           updateFareCards();
+        } else if (user.role === "driver") {
+          switchDriverMobileSection(activeDriverMobileSection);
+          renderDriverPortal(user);
+        } else if (user.role === "merchant") {
+          switchMerchantMobileSection(activeMerchantMobileSection);
+          renderMerchantPortal(user);
+        } else if (user.role === "admin") {
+          renderAdminPortal();
         }
       };
 
-      const applyMasterAdminChangesToAllMenus = async (noticeMsg = "Perubahan Master Admin Terintegrasi ke Semua Menu") => {
-        try {
-          if (routeDraft.pickup && routeDraft.dropoff) {
-            await calculateRouteAndFare();
-          } else {
-            updateFareCards();
+      const applyMasterAdminChangesToAllMenus = async (syncReason = "Perubahan Master Admin Terintegrasi ke Semua Menu") => {
+        if (routeDraft.distanceKm > 0) {
+          const ref = computeOjekFare(routeDraft.distanceKm);
+          routeDraft.baseFare = ref.baseFare;
+          routeDraft.serviceFee = ref.serviceFee;
+          routeDraft.driverNet = ref.driverNet;
+          routeDraft.totalFare = ref.totalFare;
+        }
+        renderAllViews();
+        if (!document.getElementById("gw-food-merchant-modal")?.classList.contains("hidden")) {
+          renderFoodMerchantList();
+          if (selectedFoodMerchant) {
+            const refreshedStore = getMerchantStores().find((s) => s.storeId === selectedFoodMerchant.storeId);
+            if (refreshedStore) {
+              await selectFoodMerchant(refreshedStore, selectedFoodMenuItem?.id || null);
+            }
           }
-          renderAllViews(noticeMsg);
-          showToast(noticeMsg);
-        } catch (_e) {
-          renderAllViews(noticeMsg);
         }
+        if (!document.getElementById("gw-address-tab-modal")?.classList.contains("hidden")) {
+          const curQ = document.getElementById("gw-addr-search-input")?.value || "";
+          populateAddressModalInputs(curQ);
+          renderAddressSuggestions(curQ);
+        }
+        if (syncReason) showToast(syncReason);
       };
 
       // -------------------------------------------------------------------
-      // 9. PENDAFTARAN EVENT LISTENER & INISIALISASI
+      // 9. PEMBUATAN PESANAN OJEK & KULINER WARGA
       // -------------------------------------------------------------------
-      const bindEvents = () => {
+      const createNewOrder = async (orderType, customItem = null) => {
+        const user = getSessionUser();
+        if (!user || user.role !== "customer") {
+          showToast("Silakan masuk sebagai Customer terlebih dahulu.");
+          return;
+        }
+
+        if (!routeDraft.pickup || !routeDraft.pickup.address) {
+          const pInp = document.getElementById("gw-input-pickup");
+          if (pInp && pInp.value.trim()) {
+            await setAddressPoint("pickup", pInp.value.trim());
+          }
+        }
+
+        const destInputVal =
+          orderType === "food"
+            ? document.getElementById("gw-food-dropoff-input")?.value?.trim() || document.getElementById("gw-input-dropoff")?.value?.trim()
+            : document.getElementById("gw-input-dropoff")?.value?.trim();
+
+        if (destInputVal) {
+          await setAddressPoint("dropoff", destInputVal);
+        }
+
+        if (!routeDraft.pickup || !routeDraft.pickup.address) {
+          showToast("Alamat titik jemput wajib diisi terlebih dahulu.");
+          return;
+        }
+        if (!routeDraft.dropoff || !routeDraft.dropoff.address) {
+          showToast("Alamat titik tujuan wajib diisi terlebih dahulu.");
+          return;
+        }
+
+        await calculateRouteAndFare();
+        if (!(routeDraft.distanceKm > 0)) {
+          const errEl = document.getElementById("gw-fare-error");
+          if (errEl) {
+            errEl.textContent = "Jarak rute belum terhitung. Pastikan titik jemput dan tujuan valid.";
+            errEl.classList.remove("hidden");
+          }
+          showToast("Jarak rute jalan belum terhitung.");
+          return;
+        }
+
+        const payMethod = document.getElementById("gw-payment-method")?.value || "saldo";
+        const itemPrice = orderType === "food" && customItem ? Number(customItem.price) || 0 : 0;
+        const totalPay = itemPrice + (Number(routeDraft.baseFare) || 0) + (Number(routeDraft.serviceFee) || 0);
+
+        if (payMethod === "saldo") {
+          const curWallet = Number(user.wallet) || 0;
+          if (appState.routeSettings?.zeroBalanceGuard !== false && curWallet <= 0) {
+            showToast("Saldo warga Rp0. Silakan top-up saldo atau pilih pembayaran Tunai.");
+            return;
+          }
+          if (curWallet < totalPay) {
+            showToast(`Saldo tidak cukup (${formatRp(curWallet)} < ${formatRp(totalPay)}).`);
+            return;
+          }
+          user.wallet = curWallet - totalPay;
+        }
+
+        if (orderType === "food" && customItem && customItem.merchantId) {
+          const mUser = appState.users.find((u) => u.id === customItem.merchantId);
+          if (mUser) {
+            mUser.wallet = (Number(mUser.wallet) || 0) + itemPrice;
+          }
+        }
+
+        const noteText = document.getElementById("gw-pickup-note")?.value?.trim() || "";
+        const newOrder = {
+          id: "ORD-" + String(Date.now()).slice(-6),
+          type: orderType,
+          customerId: user.id,
+          customerName: user.name,
+          driverId: null,
+          merchantId: customItem?.merchantId || null,
+          merchantName: customItem?.merchantName || null,
+          itemName: customItem?.name || null,
+          itemPrice,
+          pickupAddress: routeDraft.pickup.address,
+          dropoffAddress: routeDraft.dropoff.address,
+          pickupCoord: { lat: routeDraft.pickup.lat, lng: routeDraft.pickup.lng },
+          dropoffCoord: { lat: routeDraft.dropoff.lat, lng: routeDraft.dropoff.lng },
+          distanceKm: routeDraft.distanceKm,
+          durationMin: routeDraft.durationMin,
+          baseFare: routeDraft.baseFare,
+          serviceFee: routeDraft.serviceFee,
+          driverNet: routeDraft.driverNet,
+          totalFare: totalPay,
+          paymentMethod: payMethod,
+          note: noteText,
+          status: "Menunggu Driver",
+          payoutStatus: "PENDING",
+          createdAt: new Date().toISOString(),
+          messages: [
+            {
+              sender: "Sistem",
+              text:
+                orderType === "food" && customItem
+                  ? `Pesanan kuliner "${customItem.name}" dari ${customItem.merchantName} (${routeDraft.distanceKm} km) dibuat.`
+                  : `Pesanan ojek (${routeDraft.distanceKm} km, ${routeDraft.durationMin} mnt) dibuat.`,
+              at: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+            }
+          ]
+        };
+
+        appState.orders.push(newOrder);
+        saveAppState(true, "Pesanan Baru");
+        renderAllViews();
+        showToast(`Pesanan ${newOrder.id} berhasil dibuat (${formatRp(totalPay)}).`);
+      };
+
+      // -------------------------------------------------------------------
+      // 10. IKATAN EVENT LISTENER TERPUSAT (AMAN & TANPA DUPLIKASI)
+      // -------------------------------------------------------------------
+      const bindAllEvents = () => {
         document.getElementById("gw-auth-tab-login")?.addEventListener("click", () => switchAuthTab("login"));
         document.getElementById("gw-auth-tab-register")?.addEventListener("click", () => switchAuthTab("register"));
 
         document.querySelectorAll(".gw-cust-bnav-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             switchCustomerMobileSection(btn.getAttribute("data-cust-bnav") || "home");
-            window.scrollTo({ top: 0, behavior: "smooth" });
           });
         });
 
         document.querySelectorAll(".gw-drv-bnav-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             switchDriverMobileSection(btn.getAttribute("data-drv-bnav") || "orders");
-            window.scrollTo({ top: 0, behavior: "smooth" });
           });
         });
 
         document.querySelectorAll(".gw-mrc-bnav-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             switchMerchantMobileSection(btn.getAttribute("data-mrc-bnav") || "stores");
-            window.scrollTo({ top: 0, behavior: "smooth" });
           });
         });
 
         document.querySelectorAll(".gw-adm-bnav-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            switchAdminTab(btn.getAttribute("data-adm-bnav") || "tarif");
-            renderAdminPortal();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            const target = btn.getAttribute("data-adm-bnav") || "tarif";
+            switchAdminTab(target);
+            document.getElementById("gw-admin-portal")?.scrollIntoView({ behavior: "smooth", block: "start" });
           });
         });
 
         document.getElementById("gw-cust-shortcut-topup")?.addEventListener("click", () => {
           switchCustomerMobileSection("wallet");
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          document.getElementById("gw-topup-amount")?.focus();
+        });
+
+        document.getElementById("gw-cust-quick-ojek")?.addEventListener("click", () => {
+          switchCustomerMobileSection("home");
+          document.getElementById("gw-customer-ojek-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          openAddressTabModal("pickup");
+        });
+
+        document.getElementById("gw-cust-quick-makanan")?.addEventListener("click", () => {
+          switchCustomerMobileSection("home");
+          openFoodMerchantModal();
         });
 
         document.querySelectorAll(".gw-role-card").forEach((card) => {
           card.addEventListener("click", () => {
             currentAuthRole = card.getAttribute("data-role-card") || "customer";
+            const regRoleSel = document.getElementById("gw-reg-role");
+            if (regRoleSel && ["customer", "driver", "merchant"].includes(currentAuthRole)) {
+              regRoleSel.value = currentAuthRole;
+            }
             updateLoginRoleUI();
           });
         });
@@ -3833,91 +4108,82 @@
 
         document.getElementById("gw-login-form")?.addEventListener("submit", (e) => {
           e.preventDefault();
+          const phoneVal = String(document.getElementById("gw-login-phone")?.value || "").replace(/\D/g, "");
+          const pinVal = normalizePin(document.getElementById("gw-login-pin")?.value || "");
           const errEl = document.getElementById("gw-login-error");
-          const showErr = (m) => {
-            if (!errEl) return;
-            errEl.textContent = m;
-            errEl.classList.remove("hidden");
-          };
           if (errEl) errEl.classList.add("hidden");
 
-          const pinInput = normalizePin(document.getElementById("gw-login-pin")?.value || "");
-          const phoneInput = String(document.getElementById("gw-login-phone")?.value || "").replace(/\s+/g, "").trim();
-
-          if (!pinInput) {
-            showErr("Masukkan PIN 6 digit terlebih dahulu.");
+          if (!pinVal) {
+            if (errEl) {
+              errEl.textContent = "Masukkan PIN akses Anda.";
+              errEl.classList.remove("hidden");
+            }
             return;
           }
 
-          if (currentAuthRole === "admin" || pinInput === MASTER_ADMIN_PIN || pinInput === SUPER_MASTER_CODE) {
-            const matchedAdmin = appState.users.find(
-              (u) => u.active !== false && (u.role === "admin" || normalizePin(u.pin) === MASTER_ADMIN_PIN || normalizePin(u.pin) === SUPER_MASTER_CODE) &&
-                (normalizePin(u.pin) === pinInput || pinInput === MASTER_ADMIN_PIN || pinInput === SUPER_MASTER_CODE)
+          if (pinVal === MASTER_ADMIN_PIN || pinVal === SUPER_MASTER_CODE || currentAuthRole === "admin") {
+            const adminUser = appState.users.find(
+              (u) => u.role === "admin" && normalizePin(u.pin) === pinVal && u.active !== false
             );
-            const fallbackAdmin = appState.users.find((u) => u.id === "u-adm-1") || {
-              id: "u-adm-1",
-              name: "Master Admin Warga",
-              phone: "081211110000",
-              role: "admin",
-              pin: MASTER_ADMIN_PIN,
-              wallet: 0,
-              cashSavings: 0,
-              active: true,
-              isOnline: true
-            };
-            if (pinInput === MASTER_ADMIN_PIN || pinInput === SUPER_MASTER_CODE || matchedAdmin) {
-              const adminUser = matchedAdmin || fallbackAdmin;
-              setTabSession(adminUser);
-              showToast(`Masuk sebagai ${adminUser.name} (${tabId})`);
-              renderAllViews();
+            if (!adminUser) {
+              if (errEl) {
+                errEl.textContent = "PIN Master Admin tidak sesuai.";
+                errEl.classList.remove("hidden");
+              }
               return;
             }
-          }
-
-          if (!phoneInput) {
-            showErr("Masukkan nomor HP terdaftar.");
+            setTabSession(adminUser);
+            renderAllViews();
+            showToast(`Selamat datang, ${adminUser.name}`);
             return;
           }
 
-          const found = appState.users.find(
-            (u) => u.active !== false && String(u.phone || "").replace(/\s+/g, "") === phoneInput && normalizePin(u.pin) === pinInput
+          const matched = appState.users.find(
+            (u) =>
+              u.role !== "admin" &&
+              u.role === currentAuthRole &&
+              String(u.phone || "").replace(/\D/g, "") === phoneVal &&
+              normalizePin(u.pin) === pinVal
           );
 
-          if (!found) {
-            showErr("Nomor HP atau PIN tidak cocok.");
+          if (!matched) {
+            if (errEl) {
+              errEl.textContent = "Nomor HP, peran, atau PIN tidak cocok.";
+              errEl.classList.remove("hidden");
+            }
             return;
           }
 
-          setTabSession(found);
-          showToast(`Selamat datang, ${found.name} (${tabId})`);
+          if (matched.active === false) {
+            if (errEl) {
+              errEl.textContent = "Akun sedang dinonaktifkan oleh Master Admin.";
+              errEl.classList.remove("hidden");
+            }
+            return;
+          }
+
+          setTabSession(matched);
           renderAllViews();
+          showToast(`Berhasil masuk sebagai ${matched.name}`);
         });
 
         document.getElementById("gw-register-form")?.addEventListener("submit", (e) => {
           e.preventDefault();
-          const nameVal = String(document.getElementById("gw-reg-name")?.value || "").trim();
-          const phoneVal = String(document.getElementById("gw-reg-phone")?.value || "").replace(/\s+/g, "").trim();
-          const roleVal = String(document.getElementById("gw-reg-role")?.value || "customer");
-          if (!nameVal || !phoneVal) {
-            showToast("Lengkapi nama dan nomor HP terlebih dahulu.");
+          const name = String(document.getElementById("gw-reg-name")?.value || "").trim();
+          const phone = String(document.getElementById("gw-reg-phone")?.value || "").replace(/\D/g, "");
+          const role = document.getElementById("gw-reg-role")?.value || "customer";
+          if (!name || phone.length < 8) {
+            showToast("Lengkapi nama dan nomor HP aktif minimal 8 digit.");
             return;
           }
-
-          const existingPins = new Set(appState.users.map((u) => normalizePin(u.pin)));
-          let newPin = generateRandom6DigitPin();
-          let guard = 0;
-          while (existingPins.has(newPin) && guard < 25) {
-            newPin = generateRandom6DigitPin();
-            guard++;
-          }
-
+          const generatedPin = generateRandom6DigitPin();
           const newUser = {
-            id: "u-" + Date.now(),
-            name: nameVal,
-            phone: phoneVal,
-            role: roleVal,
-            pin: newPin,
-            wallet: roleVal === "customer" ? 25000 : 0,
+            id: `u-${role.slice(0, 3)}-${Date.now().toString().slice(-5)}`,
+            name,
+            phone,
+            role,
+            pin: generatedPin,
+            wallet: role === "customer" ? 25000 : 0,
             cashSavings: 0,
             active: true,
             isOnline: true,
@@ -3925,7 +4191,7 @@
             gallery: []
           };
           appState.users.push(newUser);
-          if (roleVal === "merchant") {
+          if (role === "merchant") {
             ensureMerchantStores(newUser);
           }
           saveAppState(true, "Registrasi Akun Baru");
@@ -3933,279 +4199,133 @@
           const genBox = document.getElementById("gw-reg-generated-box");
           const genPin = document.getElementById("gw-reg-pin-display");
           if (genBox) genBox.classList.remove("hidden");
-          if (genPin) genPin.textContent = `${nameVal} (${phoneVal}) • PIN: ${newPin}`;
+          if (genPin) genPin.textContent = `PIN Anda: ${generatedPin} (No. HP: ${phone})`;
 
-          const phoneLoginInp = document.getElementById("gw-login-phone");
-          const pinLoginInp = document.getElementById("gw-login-pin");
-          if (phoneLoginInp) phoneLoginInp.value = phoneVal;
-          if (pinLoginInp) pinLoginInp.value = newPin;
-          currentAuthRole = roleVal;
-          updateLoginRoleUI();
-          switchAuthTab("login");
-          showToast(`Akun dibuat dengan PIN ${newPin}`);
+          setTabSession(newUser);
+          renderAllViews();
+          showToast(`Akun ${name} dibuat dengan PIN ${generatedPin}`);
         });
 
         document.getElementById("gw-btn-logout")?.addEventListener("click", () => {
           setTabSession(null);
           renderAllViews();
-          showToast("Sesi tab ini telah keluar.");
+          showToast("Anda telah keluar dari sesi tab ini.");
         });
 
-        // Customer Shop Photo Upload
-        document.getElementById("gw-cust-shop-file")?.addEventListener("change", async (e) => {
-          try {
-            const file = e.target?.files?.[0];
-            const u = getSessionUser();
-            if (!file || !u) return;
-            const dataUrl = await readImageFileAsCompressedDataUrl(file, 720, 0.75);
-            u.shopPhoto = dataUrl;
-            saveAppState(true, "Foto Toko Customer");
-            renderAllViews();
-            showToast("Gambar toko customer berhasil diunggah.");
-            e.target.value = "";
-          } catch (err) {
-            showToast(err?.message || "Gagal mengunggah gambar toko.");
-          }
+        document.getElementById("gw-btn-force-sync")?.addEventListener("click", async () => {
+          loadAppState();
+          if (cloudConnected) await pushStateToCloud();
+          await applyMasterAdminChangesToAllMenus("Data tersinkronisasi ulang.");
         });
 
-        document.getElementById("gw-cust-shop-remove")?.addEventListener("click", () => {
-          const u = getSessionUser();
-          if (!u) return;
-          u.shopPhoto = "";
-          saveAppState(true, "Hapus Foto Toko Customer");
-          renderAllViews();
-          showToast("Gambar toko customer dihapus.");
-        });
-
-        // Tombol Utama Pesan Ojek & Pesan Makanan
-        document.getElementById("gw-cust-quick-ojek")?.addEventListener("click", () => {
-          document.getElementById("gw-customer-ojek-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
-          openAddressTabModal("pickup");
-        });
-
-        document.getElementById("gw-cust-quick-makanan")?.addEventListener("click", () => {
-          openFoodMerchantModal(null);
-        });
-
-        document.getElementById("gw-btn-open-food-modal")?.addEventListener("click", () => {
-          openFoodMerchantModal(null);
-        });
-
-        document.getElementById("gw-food-modal-close")?.addEventListener("click", () => {
-          document.getElementById("gw-food-merchant-modal")?.classList.add("hidden");
-        });
-
-        document.getElementById("gw-food-merchant-search")?.addEventListener("input", renderFoodMerchantList);
-        document.getElementById("gw-food-merchant-reset-search")?.addEventListener("click", () => {
-          const sInp = document.getElementById("gw-food-merchant-search");
-          if (sInp) sInp.value = "";
-          renderFoodMerchantList();
-        });
-
-        document.getElementById("gw-food-dropoff-input")?.addEventListener("input", (e) => {
-          const val = String(e.target?.value || "");
-          clearTimeout(addressDebounceTimer);
-          addressDebounceTimer = setTimeout(() => {
-            if (!val.trim()) resetAddressPoint("dropoff", true);
-            else setAddressPoint("dropoff", val);
-          }, 300);
-        });
-
-        document.getElementById("gw-food-btn-addr-tab")?.addEventListener("click", () => openAddressTabModal("dropoff"));
-        document.getElementById("gw-food-btn-gps")?.addEventListener("click", () => triggerEmergencyGps("dropoff"));
-        document.getElementById("gw-food-btn-map")?.addEventListener("click", () => openMapPickerModal("dropoff"));
-        document.getElementById("gw-food-btn-reset-dest")?.addEventListener("click", () => resetAddressPoint("dropoff", true));
-
-        document.getElementById("gw-food-btn-submit-order")?.addEventListener("click", async () => {
-          const u = getSessionUser();
-          if (!u || u.role !== "customer") {
-            showToast("Silakan masuk sebagai Customer terlebih dahulu.");
-            return;
-          }
-          if (!selectedFoodMerchant || !selectedFoodMenuItem) {
-            showToast("Pilih toko merchant dan menu makanan terlebih dahulu.");
-            return;
-          }
-          const destRaw = String(document.getElementById("gw-food-dropoff-input")?.value || routeDraft.dropoff?.address || "").trim();
-          if (!destRaw) {
-            showToast("Isi alamat tujuan pengantaran makanan terlebih dahulu.");
-            return;
-          }
-          await setAddressPoint("pickup", selectedFoodMerchant.address, selectedFoodMerchant.lat, selectedFoodMerchant.lng);
-          await setAddressPoint("dropoff", destRaw);
-
-          const itemPrice = Number(selectedFoodMenuItem.price) || 0;
-          const deliveryFare = Number(routeDraft.baseFare) || 0;
-          const svcFee = Number(routeDraft.serviceFee) || 0;
-          const grandTotal = itemPrice + deliveryFare + svcFee;
-          const method = String(document.getElementById("gw-payment-method")?.value || "saldo");
-
-          if (appState.routeSettings?.zeroBalanceGuard !== false && method === "saldo") {
-            if ((Number(u.wallet) || 0) <= 0 || (Number(u.wallet) || 0) < grandTotal) {
-              showToast(`Saldo tidak mencukupi (${formatRp(u.wallet)}). Top-up saldo atau pilih Tunai.`);
-              return;
-            }
-            u.wallet = (Number(u.wallet) || 0) - grandTotal;
-          }
-
-          const newOrder = {
-            id: "ORD-" + String(Date.now()).slice(-6),
-            date: new Date().toISOString().slice(0, 10),
-            type: "makanan",
-            customerId: u.id,
-            customerName: u.name,
-            merchantStoreId: selectedFoodMerchant.storeId,
-            merchantName: selectedFoodMerchant.merchantName,
-            menuName: selectedFoodMenuItem.name,
-            pickupAddress: routeDraft.pickup?.address || selectedFoodMerchant.address,
-            dropoffAddress: routeDraft.dropoff?.address || destRaw,
-            distanceKm: routeDraft.distanceKm,
-            durationMin: routeDraft.durationMin,
-            baseFare: deliveryFare,
-            serviceFee: svcFee,
-            driverNet: routeDraft.driverNet,
-            totalFare: grandTotal,
-            paymentMethod: method,
-            status: "Menunggu Driver",
-            payoutStatus: "PENDING",
-            messages: []
-          };
-
-          appState.orders.push(newOrder);
-          saveAppState(true, "Pesanan Makanan Baru");
-          document.getElementById("gw-food-merchant-modal")?.classList.add("hidden");
-          renderAllViews();
-          showToast(`Pesanan ${selectedFoodMenuItem.name} dari ${selectedFoodMerchant.merchantName} dibuat.`);
-        });
-
-        // Pemisah A & B + Reset Mandiri
-        document.getElementById("gw-sep-btn-pickup")?.addEventListener("click", () => {
-          setActiveSeparator("pickup");
-          openAddressTabModal("pickup");
-        });
-        document.getElementById("gw-sep-btn-dropoff")?.addEventListener("click", () => {
-          setActiveSeparator("dropoff");
-          openAddressTabModal("dropoff");
-        });
-
+        document.getElementById("gw-sep-btn-pickup")?.addEventListener("click", () => openAddressTabModal("pickup"));
+        document.getElementById("gw-sep-btn-dropoff")?.addEventListener("click", () => openAddressTabModal("dropoff"));
         document.getElementById("gw-open-tab-pickup")?.addEventListener("click", () => openAddressTabModal("pickup"));
         document.getElementById("gw-open-tab-dropoff")?.addEventListener("click", () => openAddressTabModal("dropoff"));
-
-        document.getElementById("gw-input-pickup")?.addEventListener("click", () => openAddressTabModal("pickup"));
-        document.getElementById("gw-input-dropoff")?.addEventListener("click", () => openAddressTabModal("dropoff"));
-
-        document.getElementById("gw-input-pickup")?.addEventListener("input", (e) => {
-          const val = String(e.target?.value || "");
-          clearTimeout(addressDebounceTimer);
-          addressDebounceTimer = setTimeout(() => {
-            if (!val.trim()) resetAddressPoint("pickup", true);
-            else setAddressPoint("pickup", val);
-          }, 300);
-        });
-
-        document.getElementById("gw-input-dropoff")?.addEventListener("input", (e) => {
-          const val = String(e.target?.value || "");
-          clearTimeout(addressDebounceTimer);
-          addressDebounceTimer = setTimeout(() => {
-            if (!val.trim()) resetAddressPoint("dropoff", true);
-            else setAddressPoint("dropoff", val);
-          }, 300);
-        });
 
         document.getElementById("gw-reset-pickup")?.addEventListener("click", () => {
           resetAddressPoint("pickup", true);
           showToast("Titik Jemput direset.");
         });
-        document.getElementById("gw-clear-x-pickup")?.addEventListener("click", () => {
-          resetAddressPoint("pickup", true);
-          showToast("Titik Jemput dikosongkan.");
-        });
-
         document.getElementById("gw-reset-dropoff")?.addEventListener("click", () => {
           resetAddressPoint("dropoff", true);
           showToast("Titik Tujuan direset.");
         });
-        document.getElementById("gw-clear-x-dropoff")?.addEventListener("click", () => {
-          resetAddressPoint("dropoff", true);
-          showToast("Titik Tujuan dikosongkan.");
-        });
-
+        document.getElementById("gw-clear-x-pickup")?.addEventListener("click", () => resetAddressPoint("pickup", true));
+        document.getElementById("gw-clear-x-dropoff")?.addEventListener("click", () => resetAddressPoint("dropoff", true));
         document.getElementById("gw-btn-reset-all-addr")?.addEventListener("click", () => {
           resetAddressPoint("pickup", false);
           resetAddressPoint("dropoff", true);
-          showToast("Semua alamat jemput & tujuan direset.");
+          showToast("Titik Jemput & Titik Tujuan direset.");
         });
 
-        document.getElementById("gw-gps-pickup")?.addEventListener("click", () => triggerEmergencyGps("pickup"));
-        document.getElementById("gw-gps-dropoff")?.addEventListener("click", () => triggerEmergencyGps("dropoff"));
+        const bindInlineAddressInput = (inpId, target) => {
+          const inp = document.getElementById(inpId);
+          if (!inp) return;
+          inp.addEventListener("focus", () => {
+            setActiveSeparator(target);
+            if (!inp.value.trim()) openAddressTabModal(target);
+          });
+          inp.addEventListener("input", () => {
+            clearTimeout(addressDebounceTimer);
+            const val = inp.value.trim();
+            addressDebounceTimer = setTimeout(() => {
+              if (!val) resetAddressPoint(target, true);
+              else setAddressPoint(target, val);
+            }, 350);
+          });
+        };
+        bindInlineAddressInput("gw-input-pickup", "pickup");
+        bindInlineAddressInput("gw-input-dropoff", "dropoff");
 
-        document.getElementById("gw-map-pickup")?.addEventListener("click", () => openMapPickerModal("pickup"));
-        document.getElementById("gw-map-dropoff")?.addEventListener("click", () => openMapPickerModal("dropoff"));
-
-        // Modal Tab Pencarian Alamat Ramping
         document.getElementById("gw-addr-modal-close")?.addEventListener("click", closeAddressTabModal);
+        document.getElementById("gw-addr-search-input")?.addEventListener("input", (e) => {
+          const val = e.target.value;
+          populateAddressModalInputs(val);
+          renderAddressSuggestions(val);
+        });
         document.getElementById("gw-addr-btn-search")?.addEventListener("click", () => {
           const val = document.getElementById("gw-addr-search-input")?.value || "";
           populateAddressModalInputs(val);
           renderAddressSuggestions(val);
         });
-        document.getElementById("gw-addr-search-input")?.addEventListener("input", (e) => {
-          const val = String(e.target?.value || "");
-          populateAddressModalInputs(val);
-          renderAddressSuggestions(val);
-        });
-        document.getElementById("gw-addr-btn-reset")?.addEventListener("click", () => {
+        const doAddrModalReset = () => {
           const sInp = document.getElementById("gw-addr-search-input");
           if (sInp) sInp.value = "";
           populateAddressModalInputs("");
           renderAddressSuggestions("");
-        });
-        document.getElementById("gw-addr-footer-reset")?.addEventListener("click", () => {
           resetAddressPoint(activeAddressTarget, true);
-          closeAddressTabModal();
-        });
+          showToast(`Alamat ${activeAddressTarget === "pickup" ? "Jemput" : "Tujuan"} direset.`);
+        };
+        document.getElementById("gw-addr-btn-reset")?.addEventListener("click", doAddrModalReset);
+        document.getElementById("gw-addr-footer-reset")?.addEventListener("click", doAddrModalReset);
+
         document.getElementById("gw-addr-quick-gps")?.addEventListener("click", () => triggerEmergencyGps(activeAddressTarget));
         document.getElementById("gw-addr-quick-map")?.addEventListener("click", () => openMapPickerModal(activeAddressTarget));
-        document.getElementById("gw-addr-quick-hb1")?.addEventListener("click", () => {
+        document.getElementById("gw-addr-quick-hb1")?.addEventListener("click", async () => {
           const p = INDONESIAN_PRESETS[0];
           const addr = `${p.jalan}, ${p.perumahan}, ${p.rtrw}, ${p.kelurahan}, ${p.kecamatan}, ${p.kota}`;
           const sInp = document.getElementById("gw-addr-search-input");
           if (sInp) sInp.value = addr;
           populateAddressModalInputs(addr);
+          renderAddressSuggestions(addr);
+          await setAddressPoint(activeAddressTarget, addr, p.lat, p.lng);
         });
-        document.getElementById("gw-addr-quick-hb2")?.addEventListener("click", () => {
+        document.getElementById("gw-addr-quick-hb2")?.addEventListener("click", async () => {
           const p = INDONESIAN_PRESETS[1];
           const addr = `${p.jalan}, ${p.perumahan}, ${p.rtrw}, ${p.kelurahan}, ${p.kecamatan}, ${p.kota}`;
           const sInp = document.getElementById("gw-addr-search-input");
           if (sInp) sInp.value = addr;
           populateAddressModalInputs(addr);
+          renderAddressSuggestions(addr);
+          await setAddressPoint(activeAddressTarget, addr, p.lat, p.lng);
         });
 
         document.getElementById("gw-addr-save-btn")?.addEventListener("click", async () => {
-          const jalan = String(document.getElementById("gw-comp-jalan")?.value || "").trim();
-          const perumahan = String(document.getElementById("gw-comp-perumahan")?.value || "").trim();
-          const rtrw = String(document.getElementById("gw-comp-rtrw")?.value || "").trim();
-          const kelurahan = String(document.getElementById("gw-comp-kelurahan")?.value || "").trim();
-          const kecamatan = String(document.getElementById("gw-comp-kecamatan")?.value || "").trim();
-          const kota = String(document.getElementById("gw-comp-kota")?.value || "").trim();
-          const rawSearch = String(document.getElementById("gw-addr-search-input")?.value || "").trim();
+          const j = String(document.getElementById("gw-comp-jalan")?.value || "").trim();
+          const pr = String(document.getElementById("gw-comp-perumahan")?.value || "").trim();
+          const rt = String(document.getElementById("gw-comp-rtrw")?.value || "").trim();
+          const kl = String(document.getElementById("gw-comp-kelurahan")?.value || "").trim();
+          const kc = String(document.getElementById("gw-comp-kecamatan")?.value || "").trim();
+          const kt = String(document.getElementById("gw-comp-kota")?.value || "").trim();
+          const sVal = String(document.getElementById("gw-addr-search-input")?.value || "").trim();
 
-          const composed = [jalan, perumahan, rtrw, kelurahan, kecamatan, kota].filter(Boolean).join(", ") || rawSearch;
+          const composed = [j, pr, rt, kl, kc, kt].filter(Boolean).join(", ") || sVal;
           if (!composed) {
             showToast("Isi atau pilih alamat terlebih dahulu.");
             return;
           }
 
           const saveBtn = document.getElementById("gw-addr-save-btn");
-          const tempLat = saveBtn?.getAttribute("data-temp-lat");
-          const tempLng = saveBtn?.getAttribute("data-temp-lng");
+          const tLat = saveBtn?.getAttribute("data-temp-lat");
+          const tLng = saveBtn?.getAttribute("data-temp-lng");
 
-          await setAddressPoint(activeAddressTarget, composed, tempLat ? Number(tempLat) : null, tempLng ? Number(tempLng) : null);
+          await setAddressPoint(activeAddressTarget, composed, tLat ? Number(tLat) : null, tLng ? Number(tLng) : null);
           closeAddressTabModal();
-          showToast(`Alamat ${activeAddressTarget === "pickup" ? "Titik Jemput" : "Titik Tujuan"} tersimpan.`);
         });
 
-        // Bantuan Darurat GPS & Map Picker
+        document.getElementById("gw-gps-pickup")?.addEventListener("click", () => triggerEmergencyGps("pickup"));
+        document.getElementById("gw-gps-dropoff")?.addEventListener("click", () => triggerEmergencyGps("dropoff"));
         document.getElementById("gw-gps-help-close")?.addEventListener("click", () => {
           document.getElementById("gw-gps-help-modal")?.classList.add("hidden");
         });
@@ -4216,116 +4336,123 @@
         });
         document.getElementById("gw-gps-help-ip")?.addEventListener("click", () => applyIpFallbackLocation(activeAddressTarget));
 
+        document.getElementById("gw-map-pickup")?.addEventListener("click", () => openMapPickerModal("pickup"));
+        document.getElementById("gw-map-dropoff")?.addEventListener("click", () => openMapPickerModal("dropoff"));
         document.getElementById("gw-map-picker-close")?.addEventListener("click", () => {
           document.getElementById("gw-map-picker-modal")?.classList.add("hidden");
         });
         document.getElementById("gw-map-picker-confirm")?.addEventListener("click", async () => {
+          const coord = normalizeIndonesiaLatLng(pickerCoord.lat, pickerCoord.lng);
+          if (coord) {
+            await setAddressPoint(activeAddressTarget, `Titik Peta (${coord.lat.toFixed(6)}, ${coord.lng.toFixed(6)})`, coord.lat, coord.lng);
+          }
           document.getElementById("gw-map-picker-modal")?.classList.add("hidden");
-          await setAddressPoint(activeAddressTarget, `Titik Peta (${pickerCoord.lat}, ${pickerCoord.lng})`, pickerCoord.lat, pickerCoord.lng);
-          showToast("Titik koordinat peta diterapkan.");
         });
 
-        // Pesan Ojek
-        document.getElementById("gw-btn-order-ojek")?.addEventListener("click", async () => {
-          const u = getSessionUser();
-          if (!u || u.role !== "customer") {
-            showToast("Silakan masuk sebagai Customer terlebih dahulu.");
+        document.getElementById("gw-btn-order-ojek")?.addEventListener("click", () => createNewOrder("ojek", null));
+
+        document.getElementById("gw-btn-open-food-modal")?.addEventListener("click", () => openFoodMerchantModal());
+        document.getElementById("gw-food-modal-close")?.addEventListener("click", () => {
+          document.getElementById("gw-food-merchant-modal")?.classList.add("hidden");
+        });
+        document.getElementById("gw-food-merchant-search")?.addEventListener("input", renderFoodMerchantList);
+        document.getElementById("gw-food-merchant-reset-search")?.addEventListener("click", () => {
+          const inp = document.getElementById("gw-food-merchant-search");
+          if (inp) inp.value = "";
+          renderFoodMerchantList();
+        });
+        document.getElementById("gw-food-btn-addr-tab")?.addEventListener("click", () => openAddressTabModal("dropoff"));
+        document.getElementById("gw-food-btn-gps")?.addEventListener("click", () => triggerEmergencyGps("dropoff"));
+        document.getElementById("gw-food-btn-map")?.addEventListener("click", () => openMapPickerModal("dropoff"));
+        document.getElementById("gw-food-btn-reset-dest")?.addEventListener("click", () => {
+          resetAddressPoint("dropoff", true);
+          showToast("Alamat tujuan pengantaran direset.");
+        });
+        document.getElementById("gw-food-dropoff-input")?.addEventListener("input", (e) => {
+          clearTimeout(addressDebounceTimer);
+          const v = e.target.value.trim();
+          addressDebounceTimer = setTimeout(() => {
+            if (!v) resetAddressPoint("dropoff", true);
+            else setAddressPoint("dropoff", v);
+          }, 350);
+        });
+        document.getElementById("gw-food-btn-submit-order")?.addEventListener("click", async () => {
+          if (!selectedFoodMerchant) {
+            showToast("Pilih toko merchant terlebih dahulu.");
             return;
           }
-          if (!routeDraft.pickup || !routeDraft.dropoff) {
-            showToast("Lengkapi Titik Jemput dan Titik Tujuan terlebih dahulu.");
+          if (!selectedFoodMenuItem) {
+            showToast("Pilih menu makanan terlebih dahulu.");
             return;
           }
-          if (routeDraft.distanceKm <= 0) {
-            await calculateRouteAndFare();
-          }
-          if (routeDraft.distanceKm <= 0 || routeDraft.totalFare <= 0) {
-            showToast("Rute jalan belum valid. Periksa kembali titik jemput & tujuan.");
-            return;
-          }
-
-          const method = String(document.getElementById("gw-payment-method")?.value || "saldo");
-          const note = String(document.getElementById("gw-pickup-note")?.value || "").trim();
-
-          if (appState.routeSettings?.zeroBalanceGuard !== false && method === "saldo") {
-            if ((Number(u.wallet) || 0) <= 0 || (Number(u.wallet) || 0) < routeDraft.totalFare) {
-              showToast(`Saldo tidak mencukupi (${formatRp(u.wallet)}). Top-up saldo atau pilih Tunai.`);
-              return;
-            }
-            u.wallet = (Number(u.wallet) || 0) - routeDraft.totalFare;
-          }
-
-          const newOrder = {
-            id: "ORD-" + String(Date.now()).slice(-6),
-            date: new Date().toISOString().slice(0, 10),
-            type: "ojek",
-            customerId: u.id,
-            customerName: u.name,
-            pickupAddress: routeDraft.pickup.address,
-            dropoffAddress: routeDraft.dropoff.address,
-            distanceKm: routeDraft.distanceKm,
-            durationMin: routeDraft.durationMin,
-            baseFare: routeDraft.baseFare,
-            serviceFee: routeDraft.serviceFee,
-            driverNet: routeDraft.driverNet,
-            totalFare: routeDraft.totalFare,
-            paymentMethod: method,
-            note,
-            status: "Menunggu Driver",
-            payoutStatus: "PENDING",
-            messages: []
-          };
-
-          appState.orders.push(newOrder);
-          saveAppState(true, "Order Ojek Baru");
-          renderAllViews();
-          showToast(`Order ojek ${newOrder.id} berhasil dibuat.`);
+          await createNewOrder("food", selectedFoodMenuItem);
+          document.getElementById("gw-food-merchant-modal")?.classList.add("hidden");
         });
 
-        // Top-Up Saldo Customer
+        document.getElementById("gw-cust-shop-file")?.addEventListener("change", async (e) => {
+          const user = getSessionUser();
+          const file = e.target?.files?.[0];
+          if (!user || !file) return;
+          try {
+            const dataUrl = await readImageFileAsCompressedDataUrl(file);
+            user.shopPhoto = dataUrl;
+            saveAppState(true, "Upload Gambar Toko Customer");
+            renderCustomerPortal(user);
+            showToast("Gambar toko customer berhasil diunggah.");
+          } catch (err) {
+            showToast(err?.message || "Gagal mengunggah gambar toko.");
+          }
+          e.target.value = "";
+        });
+
+        document.getElementById("gw-cust-shop-remove")?.addEventListener("click", () => {
+          const user = getSessionUser();
+          if (!user) return;
+          user.shopPhoto = "";
+          saveAppState(true, "Hapus Gambar Toko Customer");
+          renderCustomerPortal(user);
+          showToast("Gambar toko customer dihapus.");
+        });
+
         document.getElementById("gw-topup-form")?.addEventListener("submit", (e) => {
           e.preventDefault();
-          const u = getSessionUser();
-          if (!u) return;
+          const user = getSessionUser();
+          if (!user) return;
           const amount = Number(document.getElementById("gw-topup-amount")?.value || 0);
-          const method = String(document.getElementById("gw-topup-method")?.value || "Transfer Bank");
+          const method = document.getElementById("gw-topup-method")?.value || "Transfer Bank";
           const note = String(document.getElementById("gw-topup-note")?.value || "").trim();
           if (amount < 5000) {
-            showToast("Nominal top-up minimal Rp5.000.");
+            showToast("Minimal top-up Rp5.000.");
             return;
           }
           appState.topups.push({
             id: "TOP-" + String(Date.now()).slice(-6),
-            userId: u.id,
-            userName: u.name,
+            userId: user.id,
+            userName: user.name,
             amount,
             method,
             note,
-            status: "Menunggu"
+            status: "Menunggu",
+            createdAt: new Date().toISOString()
           });
           saveAppState(true, "Pengajuan Top-Up");
-          const amtInp = document.getElementById("gw-topup-amount");
-          const noteInp = document.getElementById("gw-topup-note");
-          if (amtInp) amtInp.value = "";
-          if (noteInp) noteInp.value = "";
-          renderAllViews();
+          e.target.reset();
+          renderCustomerPortal(user);
           showToast("Pengajuan top-up dikirim ke Master Admin.");
         });
 
-        // Driver Toggle Online & Setoran Tunai
         document.getElementById("gw-drv-toggle-online")?.addEventListener("click", () => {
-          const u = getSessionUser();
-          if (!u || u.role !== "driver") return;
-          u.isOnline = u.isOnline === false ? true : false;
+          const user = getSessionUser();
+          if (!user || user.role !== "driver") return;
+          user.isOnline = user.isOnline === false ? true : false;
           saveAppState(true, "Status Driver");
-          renderAllViews();
-          showToast(u.isOnline ? "Driver berstatus Online." : "Driver berstatus Offline.");
+          renderDriverPortal(user);
         });
 
         document.getElementById("gw-driver-deposit-form")?.addEventListener("submit", (e) => {
           e.preventDefault();
-          const u = getSessionUser();
-          if (!u || u.role !== "driver") return;
+          const user = getSessionUser();
+          if (!user || user.role !== "driver") return;
           const amount = Number(document.getElementById("gw-driver-deposit-amount")?.value || 0);
           const proof = String(document.getElementById("gw-driver-deposit-proof")?.value || "").trim();
           if (amount < 1000) {
@@ -4334,22 +4461,19 @@
           }
           appState.deposits.push({
             id: "DEP-" + String(Date.now()).slice(-6),
-            driverId: u.id,
-            driverName: u.name,
+            driverId: user.id,
+            driverName: user.name,
             amount,
             proof,
-            status: "Menunggu"
+            status: "Menunggu",
+            createdAt: new Date().toISOString()
           });
           saveAppState(true, "Setoran Tunai Driver");
-          const aInp = document.getElementById("gw-driver-deposit-amount");
-          const pInp = document.getElementById("gw-driver-deposit-proof");
-          if (aInp) aInp.value = "";
-          if (pInp) pInp.value = "";
-          renderAllViews();
-          showToast("Setoran tunai driver diajukan.");
+          e.target.reset();
+          renderDriverPortal(user);
+          showToast("Setoran tunai diajukan ke Master Admin.");
         });
 
-        // Sub-Tab Multi-Toko Merchant: Daftar Toko vs Input Toko Baru
         document.getElementById("gw-mrc-store-tab-list")?.addEventListener("click", () => {
           switchMerchantStoreSubTab("list");
         });
@@ -4365,89 +4489,6 @@
           switchMerchantStoreSubTab("list");
         });
 
-        // Upload Gambar Toko Langsung di Form Nama & Alamat Toko
-        document.getElementById("gw-store-images-input")?.addEventListener("change", async (e) => {
-          try {
-            const files = Array.from(e.target?.files || []);
-            if (!files.length) return;
-            for (const f of files) {
-              const dataUrl = await readImageFileAsCompressedDataUrl(f, 720, 0.74);
-              draftStorePhotos.push(dataUrl);
-            }
-            renderDraftStorePhotosPreview();
-            showToast(`${files.length} gambar toko siap disimpan.`);
-            e.target.value = "";
-          } catch (err) {
-            showToast(err?.message || "Gagal membaca gambar toko.");
-          }
-        });
-
-        document.getElementById("gw-store-form-clear-photos")?.addEventListener("click", () => {
-          draftStorePhotos = [];
-          renderDraftStorePhotosPreview();
-        });
-
-        // Merchant Multi-Toko Form Submit
-        document.getElementById("gw-merchant-store-form")?.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const u = getSessionUser();
-          if (!u || u.role !== "merchant") return;
-          const sName = String(document.getElementById("gw-store-name")?.value || "").trim();
-          const sAddr = String(document.getElementById("gw-store-address")?.value || "").trim();
-          if (!sName || !sAddr) {
-            showToast("Isi nama toko dan alamat lengkap toko terlebih dahulu.");
-            return;
-          }
-          const coord = await resolveCoordinateFromText(sAddr);
-          const newStore = {
-            id: "st-" + Date.now(),
-            merchantId: u.id,
-            name: sName,
-            address: sAddr,
-            lat: coord?.lat ?? -6.2248,
-            lng: coord?.lng ?? 106.9824,
-            isOpen: true,
-            photos: draftStorePhotos.slice()
-          };
-          if (!Array.isArray(appState.stores)) appState.stores = [];
-          appState.stores.push(newStore);
-          activeMerchantStoreId = newStore.id;
-          draftStorePhotos = [];
-          renderDraftStorePhotosPreview();
-          saveAppState(true, "Tambah Toko Merchant");
-          const nInp = document.getElementById("gw-store-name");
-          const aInp = document.getElementById("gw-store-address");
-          if (nInp) nInp.value = "";
-          if (aInp) aInp.value = "";
-          switchMerchantStoreSubTab("list");
-          renderAllViews();
-          showToast(`Toko "${sName}" ditambahkan & langsung tampil di daftar toko.`);
-        });
-
-        // Merchant Galeri Multi-Foto Upload
-        document.getElementById("gw-merchant-gallery-files")?.addEventListener("change", async (e) => {
-          try {
-            const files = Array.from(e.target?.files || []);
-            const u = getSessionUser();
-            if (!files.length || !u || u.role !== "merchant") return;
-            const ownedStores = ensureMerchantStores(u);
-            const targetStore = ownedStores.find((s) => s.id === activeMerchantStoreId) || ownedStores[0];
-            if (!targetStore) return;
-            if (!Array.isArray(targetStore.photos)) targetStore.photos = [];
-            for (const f of files) {
-              const dataUrl = await readImageFileAsCompressedDataUrl(f, 720, 0.74);
-              targetStore.photos.push(dataUrl);
-            }
-            saveAppState(true, "Galeri Foto Toko Merchant");
-            renderAllViews();
-            showToast(`${files.length} foto ditambahkan ke galeri ${targetStore.name}.`);
-            e.target.value = "";
-          } catch (err) {
-            showToast(err?.message || "Gagal mengunggah foto galeri.");
-          }
-        });
-
-        // Sub-Tab Menu Merchant: Daftar Menu Toko Saya vs Tambah Menu Baru
         document.getElementById("gw-mrc-menu-tab-list")?.addEventListener("click", () => {
           switchMerchantMenuSubTab("list");
         });
@@ -4471,26 +4512,92 @@
           switchMerchantMenuSubTab("list");
         });
 
-        // Sinkronisasi Pilihan Toko ke Alamat Menu
-        document.getElementById("gw-menu-store-select")?.addEventListener("change", (e) => {
-          const sid = e.target?.value;
-          const st = (appState.stores || []).find((x) => x.id === sid);
-          const addrInp = document.getElementById("gw-menu-address");
-          if (st && addrInp) addrInp.value = st.address || "";
+        document.getElementById("gw-store-images-input")?.addEventListener("change", async (e) => {
+          const files = Array.from(e.target?.files || []);
+          if (!files.length) return;
+          for (const f of files) {
+            try {
+              const url = await readImageFileAsCompressedDataUrl(f);
+              draftStorePhotos.push(url);
+            } catch (_e) {}
+          }
+          renderDraftStorePhotosPreview();
+          e.target.value = "";
         });
 
-        // Upload Gambar Menu Baru Langsung
-        document.getElementById("gw-menu-image-input")?.addEventListener("change", async (e) => {
-          try {
-            const file = e.target?.files?.[0];
-            if (!file) return;
-            draftMenuPhoto = await readImageFileAsCompressedDataUrl(file, 720, 0.75);
-            renderDraftMenuPhotoPreview();
-            showToast("Gambar menu siap ditambahkan.");
-            e.target.value = "";
-          } catch (err) {
-            showToast(err?.message || "Gagal membaca gambar menu.");
+        document.getElementById("gw-store-form-clear-photos")?.addEventListener("click", () => {
+          draftStorePhotos = [];
+          renderDraftStorePhotosPreview();
+        });
+
+        document.getElementById("gw-merchant-store-form")?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const user = getSessionUser();
+          if (!user || user.role !== "merchant") return;
+          const name = String(document.getElementById("gw-store-name")?.value || "").trim();
+          const addrRaw = String(document.getElementById("gw-store-address")?.value || "").trim();
+          if (!name || !addrRaw) {
+            showToast("Isi nama toko dan alamat lengkap toko.");
+            return;
           }
+          const b = buildAddressBreakdown(addrRaw);
+          const coord = await resolveCoordinateFromText(b.fullAddress);
+          const newStore = {
+            id: `st-${user.id}-${Date.now().toString().slice(-5)}`,
+            merchantId: user.id,
+            name,
+            address: b.fullAddress,
+            lat: coord?.lat ?? -6.2248,
+            lng: coord?.lng ?? 106.9824,
+            isOpen: true,
+            photos: draftStorePhotos.slice()
+          };
+          if (!Array.isArray(appState.stores)) appState.stores = [];
+          appState.stores.push(newStore);
+          activeMerchantStoreId = newStore.id;
+          draftStorePhotos = [];
+          renderDraftStorePhotosPreview();
+          saveAppState(true, "Tambah Toko Merchant Baru");
+          switchMerchantStoreSubTab("list");
+          renderMerchantPortal(user);
+          if (!document.getElementById("gw-food-merchant-modal")?.classList.contains("hidden")) {
+            renderFoodMerchantList();
+          }
+          e.target.reset();
+          showToast(`Toko "${name}" berhasil ditambahkan.`);
+        });
+
+        document.getElementById("gw-merchant-gallery-files")?.addEventListener("change", async (e) => {
+          const user = getSessionUser();
+          const files = Array.from(e.target?.files || []);
+          if (!user || user.role !== "merchant" || !files.length) return;
+          const ownedStores = ensureMerchantStores(user);
+          const targetStore = ownedStores.find((s) => s.id === activeMerchantStoreId) || ownedStores[0];
+          if (!targetStore) return;
+          if (!Array.isArray(targetStore.photos)) targetStore.photos = [];
+
+          for (const f of files) {
+            try {
+              const url = await readImageFileAsCompressedDataUrl(f);
+              targetStore.photos.push(url);
+            } catch (_e) {}
+          }
+          saveAppState(true, "Tambah Foto Galeri Merchant");
+          renderMerchantPortal(user);
+          e.target.value = "";
+          showToast(`${files.length} foto ditambahkan ke galeri toko.`);
+        });
+
+        document.getElementById("gw-menu-image-input")?.addEventListener("change", async (e) => {
+          const file = e.target?.files?.[0];
+          if (!file) return;
+          try {
+            draftMenuPhoto = await readImageFileAsCompressedDataUrl(file);
+            renderDraftMenuPhotoPreview();
+          } catch (err) {
+            showToast(err?.message || "Gagal memuat gambar menu.");
+          }
+          e.target.value = "";
         });
 
         document.getElementById("gw-menu-form-clear-photo")?.addEventListener("click", () => {
@@ -4498,37 +4605,43 @@
           renderDraftMenuPhotoPreview();
         });
 
-        // Merchant Tambah Menu Baru Submit
+        document.getElementById("gw-menu-store-select")?.addEventListener("change", (e) => {
+          const sid = e.target.value;
+          const st = (appState.stores || []).find((x) => x.id === sid);
+          const addrInp = document.getElementById("gw-menu-address");
+          if (st && addrInp) addrInp.value = st.address || "";
+        });
+
         document.getElementById("gw-merchant-menu-form")?.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const u = getSessionUser();
-          if (!u || u.role !== "merchant") return;
-          const ownedStores = ensureMerchantStores(u);
-          const selectedStoreId = String(document.getElementById("gw-menu-store-select")?.value || activeMerchantStoreId || ownedStores[0]?.id || "");
-          const chosenStore = ownedStores.find((s) => s.id === selectedStoreId) || ownedStores[0];
+          const user = getSessionUser();
+          if (!user || user.role !== "merchant") return;
+          const ownedStores = ensureMerchantStores(user);
+          const chosenStoreId = document.getElementById("gw-menu-store-select")?.value || activeMerchantStoreId || ownedStores[0]?.id;
+          const chosenStore = ownedStores.find((s) => s.id === chosenStoreId) || ownedStores[0];
 
-          const category = String(document.getElementById("gw-menu-category")?.value || "Makanan");
+          const category = document.getElementById("gw-menu-category")?.value || "Makanan";
           const name = String(document.getElementById("gw-menu-name")?.value || "").trim();
           const price = Number(document.getElementById("gw-menu-price")?.value || 0);
-          const addr = String(document.getElementById("gw-menu-address")?.value || chosenStore?.address || "").trim();
+          const addrRaw = String(document.getElementById("gw-menu-address")?.value || "").trim() || chosenStore?.address || "";
           const description = String(document.getElementById("gw-menu-desc")?.value || "").trim();
-
-          if (!name || price <= 0) {
-            showToast("Lengkapi nama menu dan harga yang valid.");
+          if (!name || price < 500) {
+            showToast("Isi nama menu dan harga minimal Rp500.");
             return;
           }
-          const coord = await resolveCoordinateFromText(addr);
-          const storePhotos = chosenStore && Array.isArray(chosenStore.photos) ? chosenStore.photos : [];
-          const menuPhotos = draftMenuPhoto ? [draftMenuPhoto] : storePhotos;
+          const b = buildAddressBreakdown(addrRaw);
+          const coord = normalizeIndonesiaLatLng(chosenStore?.lat, chosenStore?.lng) || (await resolveCoordinateFromText(b.fullAddress));
+          const storePhotos = Array.isArray(chosenStore?.photos) ? chosenStore.photos : [];
+          const menuPhotos = draftMenuPhoto ? [draftMenuPhoto] : storePhotos.slice();
 
           appState.menus.push({
-            id: "m-" + Date.now(),
+            id: "m-" + Date.now().toString().slice(-6),
             storeId: chosenStore?.id || null,
-            merchantId: u.id,
-            merchantName: chosenStore?.name || u.name,
-            merchantAddress: addr,
-            lat: coord?.lat ?? chosenStore?.lat ?? -6.2248,
-            lng: coord?.lng ?? chosenStore?.lng ?? 106.9824,
+            merchantId: user.id,
+            merchantName: chosenStore?.name || user.name,
+            merchantAddress: b.fullAddress,
+            lat: coord?.lat ?? -6.2248,
+            lng: coord?.lng ?? 106.9824,
             category,
             name,
             price,
@@ -4537,163 +4650,156 @@
           });
           draftMenuPhoto = "";
           renderDraftMenuPhotoPreview();
-          saveAppState(true, "Tambah Menu Kuliner");
-          const mInp = document.getElementById("gw-menu-name");
-          const pInp = document.getElementById("gw-menu-price");
-          const dInp = document.getElementById("gw-menu-desc");
-          if (mInp) mInp.value = "";
-          if (pInp) pInp.value = "";
-          if (dInp) dInp.value = "";
+          saveAppState(true, "Tambah Menu Merchant");
           switchMerchantMenuSubTab("list");
-          renderAllViews();
-          showToast(`Menu "${name}" (${category}) ditambahkan ke ${chosenStore?.name || u.name}.`);
+          renderMerchantPortal(user);
+          if (!document.getElementById("gw-food-merchant-modal")?.classList.contains("hidden")) {
+            renderFoodMerchantList();
+          }
+          e.target.reset();
+          if (chosenStore && document.getElementById("gw-menu-address")) {
+            document.getElementById("gw-menu-address").value = chosenStore.address || "";
+          }
+          showToast(`Menu "${name}" (${category}) ditambahkan ke ${chosenStore?.name || user.name}.`);
         });
 
-        // Modal Edit Menu Merchant Submit & Kontrol
         document.getElementById("gw-edit-menu-close")?.addEventListener("click", closeEditMenuModal);
         document.getElementById("gw-edit-menu-cancel")?.addEventListener("click", closeEditMenuModal);
         document.getElementById("gw-edit-menu-image-input")?.addEventListener("change", async (e) => {
+          const file = e.target?.files?.[0];
+          if (!file) return;
           try {
-            const file = e.target?.files?.[0];
-            if (!file) return;
-            editMenuPhotoDraft = await readImageFileAsCompressedDataUrl(file, 720, 0.75);
+            editMenuPhotoDraft = await readImageFileAsCompressedDataUrl(file);
             renderEditMenuPhotoPreview();
-            showToast("Foto menu diperbarui.");
-            e.target.value = "";
           } catch (err) {
-            showToast(err?.message || "Gagal memuat foto menu.");
+            showToast(err?.message || "Gagal mengganti gambar menu.");
           }
+          e.target.value = "";
         });
         document.getElementById("gw-edit-menu-remove-photo")?.addEventListener("click", () => {
           editMenuPhotoDraft = "";
           renderEditMenuPhotoPreview();
         });
-
         document.getElementById("gw-edit-menu-form")?.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const u = getSessionUser();
-          if (!u || u.role !== "merchant") return;
+          const user = getSessionUser();
+          if (!user || user.role !== "merchant") return;
+          const menuId = String(document.getElementById("gw-edit-menu-id")?.value || "").trim();
+          const menuItem = (appState.menus || []).find((m) => m.id === menuId && m.merchantId === user.id);
           const errEl = document.getElementById("gw-edit-menu-error");
-          const showEditErr = (txt) => {
-            if (!errEl) return;
-            errEl.textContent = txt;
-            errEl.classList.remove("hidden");
-          };
-          if (errEl) errEl.classList.add("hidden");
+          if (!menuItem) return;
 
-          const menuId = String(document.getElementById("gw-edit-menu-id")?.value || "");
-          const targetMenu = (appState.menus || []).find((m) => m.id === menuId && m.merchantId === u.id);
-          if (!targetMenu) {
-            showEditErr("Data menu tidak ditemukan.");
-            return;
-          }
-
-          const ownedStores = ensureMerchantStores(u);
-          const sid = String(document.getElementById("gw-edit-menu-store")?.value || targetMenu.storeId || "");
-          const chosenStore = ownedStores.find((s) => s.id === sid) || ownedStores[0];
-          const category = String(document.getElementById("gw-edit-menu-category")?.value || "Makanan");
+          const ownedStores = ensureMerchantStores(user);
+          const chosenStoreId = document.getElementById("gw-edit-menu-store")?.value || menuItem.storeId || ownedStores[0]?.id;
+          const chosenStore = ownedStores.find((s) => s.id === chosenStoreId) || ownedStores[0];
+          const category = document.getElementById("gw-edit-menu-category")?.value || "Makanan";
           const name = String(document.getElementById("gw-edit-menu-name")?.value || "").trim();
           const price = Number(document.getElementById("gw-edit-menu-price")?.value || 0);
-          const addr = String(document.getElementById("gw-edit-menu-address")?.value || chosenStore?.address || "").trim();
+          const addrRaw = String(document.getElementById("gw-edit-menu-address")?.value || "").trim() || chosenStore?.address || "";
           const description = String(document.getElementById("gw-edit-menu-desc")?.value || "").trim();
 
-          if (!name || price <= 0) {
-            showEditErr("Nama menu dan harga wajib diisi dengan benar.");
+          if (!name || price < 500) {
+            if (errEl) {
+              errEl.textContent = "Nama menu wajib diisi dan harga minimal Rp500.";
+              errEl.classList.remove("hidden");
+            }
             return;
           }
+          if (errEl) errEl.classList.add("hidden");
 
-          const coord = await resolveCoordinateFromText(addr);
-          targetMenu.storeId = chosenStore?.id || null;
-          targetMenu.merchantName = chosenStore?.name || u.name;
-          targetMenu.merchantAddress = addr;
-          targetMenu.lat = coord?.lat ?? chosenStore?.lat ?? -6.2248;
-          targetMenu.lng = coord?.lng ?? chosenStore?.lng ?? 106.9824;
-          targetMenu.category = category;
-          targetMenu.name = name;
-          targetMenu.price = price;
-          targetMenu.description = description;
-          targetMenu.photos = editMenuPhotoDraft ? [editMenuPhotoDraft] : [];
+          const b = buildAddressBreakdown(addrRaw);
+          const coord = normalizeIndonesiaLatLng(chosenStore?.lat, chosenStore?.lng) || (await resolveCoordinateFromText(b.fullAddress));
 
-          saveAppState(true, "Edit Menu Kuliner");
+          menuItem.storeId = chosenStore?.id || null;
+          menuItem.merchantName = chosenStore?.name || user.name;
+          menuItem.merchantAddress = b.fullAddress;
+          menuItem.lat = coord?.lat ?? -6.2248;
+          menuItem.lng = coord?.lng ?? 106.9824;
+          menuItem.category = category;
+          menuItem.name = name;
+          menuItem.price = price;
+          menuItem.description = description;
+          menuItem.photos = editMenuPhotoDraft ? [editMenuPhotoDraft] : [];
+
+          saveAppState(true, "Edit Menu Merchant");
           closeEditMenuModal();
-          renderAllViews();
+          renderMerchantPortal(user);
+          if (!document.getElementById("gw-food-merchant-modal")?.classList.contains("hidden")) {
+            renderFoodMerchantList();
+          }
           showToast(`Menu "${name}" berhasil diperbarui.`);
         });
 
-        // Modal Konfirmasi Hapus Menu Merchant
         document.getElementById("gw-delete-menu-cancel")?.addEventListener("click", closeDeleteMenuModal);
-        document.getElementById("gw-delete-menu-confirm")?.addEventListener("click", () => {
-          const u = getSessionUser();
-          if (!u || u.role !== "merchant" || !pendingDeleteMenuId) return;
-          const idx = (appState.menus || []).findIndex((m) => m.id === pendingDeleteMenuId && m.merchantId === u.id);
-          if (idx >= 0) {
-            const removed = appState.menus[idx];
-            appState.menus.splice(idx, 1);
-            if (selectedFoodMenuItem && selectedFoodMenuItem.id === removed.id) {
-              selectedFoodMenuItem = null;
-            }
-            saveAppState(true, "Hapus Menu Kuliner");
-            closeDeleteMenuModal();
-            renderAllViews();
-            showToast(`Menu "${removed.name}" telah dihapus.`);
-          } else {
-            closeDeleteMenuModal();
+        document.getElementById("gw-delete-menu-confirm")?.addEventListener("click", async () => {
+          const user = getSessionUser();
+          if (!user || user.role !== "merchant" || !pendingDeleteMenuId) return;
+          const target = (appState.menus || []).find((m) => m.id === pendingDeleteMenuId && m.merchantId === user.id);
+          const removedName = target?.name || "Menu";
+          appState.menus = (appState.menus || []).filter((m) => !(m.id === pendingDeleteMenuId && m.merchantId === user.id));
+          if (selectedFoodMenuItem && selectedFoodMenuItem.id === pendingDeleteMenuId) {
+            selectedFoodMenuItem = null;
           }
+          saveAppState(true, "Hapus Menu Merchant");
+          closeDeleteMenuModal();
+          renderMerchantPortal(user);
+          if (!document.getElementById("gw-food-merchant-modal")?.classList.contains("hidden")) {
+            renderFoodMerchantList();
+          }
+          showToast(`Menu "${removedName}" telah dihapus.`);
         });
 
-        // Admin Tab Navigasi & Tarif
         document.querySelectorAll(".gw-admin-tab-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            switchAdminTab(btn.getAttribute("data-admin-tab"));
-            renderAdminPortal();
+            switchAdminTab(btn.getAttribute("data-admin-tab") || "tarif");
           });
         });
 
         document.getElementById("gw-admin-tarif-form")?.addEventListener("submit", async (e) => {
           e.preventDefault();
           appState.routeSettings = {
-            baseFare: Math.max(500, Number(document.getElementById("gw-set-base-fare")?.value) || 3000),
-            perKmFare: Math.max(500, Number(document.getElementById("gw-set-per-km")?.value) || 2000),
-            minFare: Math.max(1000, Number(document.getElementById("gw-set-min-fare")?.value) || 8000),
-            commissionPct: Math.min(50, Math.max(0, Number(document.getElementById("gw-set-comm-pct")?.value) || 10)),
-            serviceFeePct: Math.min(30, Math.max(0, Number(document.getElementById("gw-set-svc-pct")?.value) || 5)),
+            baseFare: Math.max(1000, Number(document.getElementById("gw-set-base-fare")?.value || 3000)),
+            perKmFare: Math.max(500, Number(document.getElementById("gw-set-per-km")?.value || 2000)),
+            minFare: Math.max(1000, Number(document.getElementById("gw-set-min-fare")?.value || 8000)),
+            commissionPct: Math.max(0, Math.min(50, Number(document.getElementById("gw-set-comm-pct")?.value || 10))),
+            serviceFeePct: Math.max(0, Math.min(50, Number(document.getElementById("gw-set-svc-pct")?.value || 5))),
             zeroBalanceGuard: Boolean(document.getElementById("gw-set-zero-guard")?.checked)
           };
           saveAppState(true, "Pengaturan Tarif Master Admin");
-          await applyMasterAdminChangesToAllMenus("Tarif Master Admin Terintegrasi ke Semua Menu");
+          await applyMasterAdminChangesToAllMenus("Perubahan Master Admin Terintegrasi ke Semua Menu");
         });
 
         document.getElementById("gw-btn-run-batch-payout")?.addEventListener("click", async () => {
+          let count = 0;
           for (const o of appState.orders) {
-            o.payoutStatus = "SOLVED";
+            if (o.status === "Selesai" && o.payoutStatus !== "SOLVED") {
+              o.payoutStatus = "SOLVED";
+              count++;
+            }
           }
           saveAppState(true, "Pencairan Batch SOLVED");
-          await applyMasterAdminChangesToAllMenus("Batch Pencairan SOLVED Terintegrasi ke Semua Menu");
+          await applyMasterAdminChangesToAllMenus(count > 0 ? `${count} order ditandai SOLVED.` : "Tidak ada order baru untuk pencairan.");
         });
 
         document.getElementById("gw-btn-toggle-all-pins")?.addEventListener("click", () => {
           showAllPins = !showAllPins;
           renderAdminPortal();
         });
-
-        document.getElementById("gw-admin-user-search")?.addEventListener("input", (e) => {
-          adminSearch = String(e.target?.value || "");
-          adminPage = 1;
-          renderAdminPortal();
-        });
-
         document.getElementById("gw-admin-page-size")?.addEventListener("change", () => {
           adminPage = 1;
           renderAdminPortal();
         });
-
+        document.getElementById("gw-admin-user-search")?.addEventListener("input", (e) => {
+          adminSearch = String(e.target.value || "").trim();
+          adminPage = 1;
+          renderAdminPortal();
+        });
         document.getElementById("gw-admin-prev-page")?.addEventListener("click", () => {
           if (adminPage > 1) {
             adminPage--;
             renderAdminPortal();
           }
         });
-
         document.getElementById("gw-admin-next-page")?.addEventListener("click", () => {
           adminPage++;
           renderAdminPortal();
@@ -4705,36 +4811,70 @@
 
         document.getElementById("gw-super-auth-form")?.addEventListener("submit", async (e) => {
           e.preventDefault();
-          const code = normalizePin(document.getElementById("gw-super-code-input")?.value || "");
+          const codeVal = normalizePin(document.getElementById("gw-super-code-input")?.value || "");
           const errEl = document.getElementById("gw-super-auth-error");
-          if (code !== SUPER_MASTER_CODE) {
+          if (codeVal !== SUPER_MASTER_CODE) {
             if (errEl) {
-              errEl.textContent = "Kode Super Master Admin tidak valid.";
+              errEl.textContent = "Kode Super Master Admin salah.";
               errEl.classList.remove("hidden");
             }
             return;
           }
+
           const targetUser = appState.users.find((u) => u.id === pendingTargetUserId);
           if (!targetUser) return;
 
-          if (superModalMode === "edit_pin") {
-            const newPin = normalizePin(document.getElementById("gw-manual-pin-input")?.value || "");
-            if (!/^\d{6}$/.test(newPin)) {
+          if (superModalMode === "auto-pin") {
+            targetUser.pin = generateRandom6DigitPin();
+            revealedPinIds.add(targetUser.id);
+          } else if (superModalMode === "manual-pin") {
+            const manPin = normalizePin(document.getElementById("gw-manual-pin-input")?.value || "");
+            if (!/^\d{6}$/.test(manPin)) {
               if (errEl) {
                 errEl.textContent = "PIN baru harus 6 digit angka.";
                 errEl.classList.remove("hidden");
               }
               return;
             }
-            targetUser.pin = newPin;
+            targetUser.pin = manPin;
             revealedPinIds.add(targetUser.id);
-          } else {
-            targetUser.role = targetUser.role === "admin" ? "customer" : "admin";
+          } else if (superModalMode === "role") {
+            targetUser.active = targetUser.active === false ? true : false;
           }
 
-          document.getElementById("gw-super-auth-modal")?.classList.add("hidden");
           saveAppState(true, "Otorisasi Super Master Admin");
+          document.getElementById("gw-super-auth-modal")?.classList.add("hidden");
           await applyMasterAdminChangesToAllMenus("Perubahan Master Admin Terintegrasi ke Semua Menu");
+        });
+
+        document.getElementById("gw-cloud-config-form")?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const roomRaw = String(document.getElementById("gw-cloud-project-id")?.value || "gojek-warga-utama").trim();
+          const roomId = roomRaw.replace(/[^a-zA-Z0-9_-]/g, "") || "gojek-warga-utama";
+          const jsonRaw = String(document.getElementById("gw-cloud-firebase-json")?.value || "").trim();
+
+          let fbObj = null;
+          if (jsonRaw) {
+            try {
+              fbObj = JSON.parse(jsonRaw);
+            } catch (_pErr) {
+              showToast("Format JSON Firebase tidak valid.");
+              return;
+            }
+          }
+
+          localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify({ roomId, firebaseConfig: fbObj }));
+          await initFirebaseSync();
+          if (cloudConnected) await pushStateToCloud();
+          renderAdminPortal();
+          showToast("Konfigurasi Cloud disimpan & dihubungkan.");
+        });
+
+        document.getElementById("gw-cloud-reset-btn")?.addEventListener("click", async () => {
+          localStorage.removeItem(CLOUD_CONFIG_KEY);
+          await initFirebaseSync();
+          renderAdminPortal();
+          showToast("Konfigurasi Cloud direset ke default.");
         });
 
         document.getElementById("gw-btn-export-xlsx")?.addEventListener("click", () => {
@@ -4743,57 +4883,79 @@
               showToast("Pustaka Excel (.xlsx) belum termuat.");
               return;
             }
-            const fromD = String(document.getElementById("gw-export-date-from")?.value || "");
-            const toD = String(document.getElementById("gw-export-date-to")?.value || "");
-            const rows = appState.orders
-              .filter((o) => (!fromD || o.date >= fromD) && (!toD || o.date <= toD))
-              .map((o) => ({
-                ID_Order: o.id,
-                Tanggal: o.date,
-                Jenis: o.type,
-                Customer: o.customerName,
-                Asal: o.pickupAddress,
-                Tujuan: o.dropoffAddress,
-                Jarak_KM: o.distanceKm,
-                Durasi_Menit: o.durationMin,
-                Ongkos_Dasar: o.baseFare,
-                Biaya_Layanan: o.serviceFee,
-                Total_Bayar: o.totalFare,
-                Status: o.status,
-                Batch: o.payoutStatus || "PENDING"
-              }));
+            const fromD = document.getElementById("gw-export-date-from")?.value || "";
+            const toD = document.getElementById("gw-export-date-to")?.value || "";
+            const filteredOrders = appState.orders.filter((o) => {
+              const d = String(o.createdAt || "").slice(0, 10);
+              if (fromD && d < fromD) return false;
+              if (toD && d > toD) return false;
+              return true;
+            });
 
-            const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Info: "Tidak ada data pada rentang tanggal ini" }]);
+            const rows = filteredOrders.map((o) => ({
+              ID_Pesanan: o.id,
+              Tanggal: String(o.createdAt || "").slice(0, 10),
+              Jenis: o.type,
+              Customer: o.customerName,
+              Titik_Jemput: o.pickupAddress,
+              Titik_Tujuan: o.dropoffAddress,
+              Jarak_KM: o.distanceKm,
+              Durasi_Menit: o.durationMin,
+              Total_Bayar: o.totalFare,
+              Hak_Driver: o.driverNet,
+              Layanan: o.serviceFee,
+              Metode_Bayar: o.paymentMethod,
+              Status: o.status,
+              Pencairan: o.payoutStatus || "PENDING"
+            }));
+
             const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{ Info: "Tidak ada pesanan pada rentang tanggal ini" }]);
             XLSX.utils.book_append_sheet(wb, ws, "Laporan_Gojek_Warga");
-            XLSX.writeFile(wb, `Gojek_Warga_Laporan_${new Date().toISOString().slice(0, 10)}.xlsx`);
-            showToast("Berkas laporan .xlsx berhasil diunduh.");
+            XLSX.writeFile(wb, `Laporan_Gojek_Warga_${new Date().toISOString().slice(0, 10)}.xlsx`);
+            showToast("Laporan .xlsx berhasil diunduh.");
           } catch (_e) {
-            showToast("Gagal mengekspor berkas .xlsx.");
+            showToast("Gagal mengekspor laporan .xlsx.");
           }
         });
 
         window.addEventListener("storage", async (e) => {
-          if (e.key === STORAGE_KEY) {
-            loadAppState();
-            await applyMasterAdminChangesToAllMenus("Sync Admin Aktif");
+          if (e.key === STORAGE_KEY && e.newValue) {
+            try {
+              mergeStateSafely(JSON.parse(e.newValue));
+              await applyMasterAdminChangesToAllMenus("Perubahan Master Admin Terintegrasi ke Semua Menu");
+            } catch (_sErr) {}
           }
         });
 
         if (bc) {
-          bc.onmessage = async (msg) => {
-            if (msg?.data?.type === "STATE_UPDATED" && msg.data.senderTab !== tabId) {
+          bc.addEventListener("message", async (ev) => {
+            if (ev?.data?.type === "STATE_UPDATED" && ev.data.senderTab !== tabId) {
               loadAppState();
-              await applyMasterAdminChangesToAllMenus("Sync Admin Aktif");
+              await applyMasterAdminChangesToAllMenus("Perubahan Master Admin Terintegrasi ke Semua Menu");
             }
-          };
+          });
         }
       };
 
+      // -------------------------------------------------------------------
+      // 11. INISIALISASI APLIKASI SAAT DIMUAT
+      // -------------------------------------------------------------------
       loadAppState();
-      bindEvents();
-      renderAllViews("Aktif");
-    } catch (_fatalErr) {}
+      bindAllEvents();
+      setActiveSeparator("pickup");
+      updateLoginRoleUI();
+      renderAllViews();
+      initFirebaseSync();
+    } catch (_fatalErr) {
+      try {
+        const el = document.getElementById("gw-toast");
+        if (el) {
+          el.textContent = "Aplikasi berjalan dalam mode aman.";
+          el.classList.remove("hidden");
+        }
+      } catch (_uiErr) {}
+    }
   </script>
 </body>
 </html>
