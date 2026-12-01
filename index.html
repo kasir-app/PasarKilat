@@ -1727,15 +1727,15 @@
             dot.className = isOnline ? "w-2 h-2 rounded-full bg-emerald-500" : "w-2 h-2 rounded-full bg-amber-500";
           }
           if (txt) {
-            txt.textContent = statusLabel || (isOnline ? "Cloud Online" : "Sync Lokal");
+            txt.textContent = statusLabel || (isOnline ? "Cloud Online" : "Lokal + Auto-Sync");
           }
           if (modeLbl) {
-            modeLbl.textContent = isOnline ? `${projId} • Real-Time` : `${projId} • Lokal`;
+            modeLbl.textContent = isOnline ? `${projId} • Real-Time` : `${projId} • Lokal + Auto-Sync`;
           }
           if (detailEl) {
             detailEl.textContent = isOnline
               ? `Terhubung ke Firestore (${projId} / ${activeWorkspaceId}). Data registrasi, pesanan, toko & menu sinkron lintas HP, laptop, browser & APK.`
-              : `Mode Lokal aktif pada proyek ${projId} (${activeWorkspaceId})${errorReason ? " • Info: " + errorReason : ""}. Pastikan Cloud Firestore sudah diaktifkan di Firebase Console.`;
+              : `Mode Lokal + Auto-Sync aktif pada proyek ${projId} (${activeWorkspaceId})${errorReason ? " • Info: " + errorReason : ""}. Pastikan Cloud Firestore sudah diaktifkan di Firebase Console.`;
           }
         } catch (_e) {}
       };
@@ -1764,7 +1764,7 @@
         } catch (err) {
           suppressNextCloudEcho = false;
           lastCloudError = err?.message || "Gagal menulis ke Firestore";
-          updateCloudStatusUI(false, "Sync Lokal", lastCloudError);
+          updateCloudStatusUI(false, "Lokal + Auto-Sync", lastCloudError);
         }
       };
 
@@ -1805,13 +1805,13 @@
             (err) => {
               cloudConnected = false;
               lastCloudError = err?.message || "Akses Firestore ditolak atau belum aktif";
-              updateCloudStatusUI(false, "Sync Lokal", lastCloudError);
+              updateCloudStatusUI(false, "Lokal + Auto-Sync", lastCloudError);
             }
           );
         } catch (err) {
           cloudConnected = false;
           lastCloudError = err?.message || "Listener gagal dimulai";
-          updateCloudStatusUI(false, "Sync Lokal", lastCloudError);
+          updateCloudStatusUI(false, "Lokal + Auto-Sync", lastCloudError);
         }
       };
 
@@ -1852,7 +1852,7 @@
         } catch (err) {
           cloudConnected = false;
           lastCloudError = err?.message || "Gagal menginisialisasi Firebase";
-          updateCloudStatusUI(false, "Sync Lokal", lastCloudError);
+          updateCloudStatusUI(false, "Lokal + Auto-Sync", lastCloudError);
         }
       };
 
@@ -3682,7 +3682,7 @@
         const customCfg = loadCustomCloudConfig();
         setInput("gw-cloud-project-id", customCfg.roomId || "gojek-warga-utama");
         setInput("gw-cloud-firebase-json", customCfg.firebaseConfig ? JSON.stringify(customCfg.firebaseConfig, null, 2) : "");
-        updateCloudStatusUI(cloudConnected, cloudConnected ? "Cloud Online" : "Sync Lokal", lastCloudError);
+        updateCloudStatusUI(cloudConnected, cloudConnected ? "Cloud Online" : "Lokal + Auto-Sync", lastCloudError);
 
         switchAdminTab(activeAdminTab);
 
